@@ -23,7 +23,7 @@ ROOT = TOOLS.parent
 SHARE = ROOT / 'assets/img/share'
 URL = 'https://vivek-portfolio-beta-eight.vercel.app/'
 CHROME = r'C:\Program Files\Google\Chrome\Application\chrome.exe'
-V = '5'  # bump when the preview images change, so apps fetch them again
+V = '6'  # bump when the preview images change, so apps fetch them again
 
 
 def projects():
