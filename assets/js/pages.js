@@ -207,8 +207,8 @@ function buildAbout() {
   fill(rows[1], ['Claude AI', 'ChatGPT', 'Gemini', 'NotebookLM', 'Google Flow', 'Midjourney', 'Stitch', 'Lovable']);
   return () => {
     if (!ANIM()) return;
-    // same on-screen speed as the "Let's work together" ribbon (half its row every 26s)
-    const mq = $('.mq-row'), pxS = mq ? mq.scrollWidth / 2 / 26 : innerWidth * .0866;
+    // same on-screen speed as the "Let's work together" ribbon (8.66% of the screen width per second)
+    const pxS = innerWidth * .0866;
     rows.forEach(r => {
       const d = +r.dataset.dir;
       const loop = gsap.fromTo(r, { xPercent: d < 0 ? 0 : -50 }, { xPercent: d < 0 ? -50 : 0, duration: r.scrollWidth / 2 / pxS, ease: 'none', repeat: -1 });

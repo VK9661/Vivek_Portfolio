@@ -202,7 +202,8 @@ export function boot() {
   /* contact block + footer */
   const row = $('.mq-row');
   if (row) {
-    const loop = gsap.fromTo(row, { xPercent: 0 }, { xPercent: -50, duration: 26, ease: 'none', repeat: -1 });
+    // moves at a set speed (8.66% of the screen width per second), so a wider font doesn't speed it up
+    const loop = gsap.fromTo(row, { xPercent: 0 }, { xPercent: -50, duration: row.scrollWidth / 2 / (innerWidth * .0866), ease: 'none', repeat: -1 });
     ScrollTrigger.create({ start: 0, end: 'max', onUpdate: s => { const v = Math.abs(s.getVelocity()); gsap.to(loop, { timeScale: (1 + Math.min(v / 300, 5)) * s.direction, duration: .2, overwrite: true }); gsap.to(loop, { timeScale: s.direction, duration: 1.4, delay: .25 }); } });
     gsap.from('.mail', { y: 60, autoAlpha: 0, duration: 1.2, ease: 'out', scrollTrigger: { trigger: '.ct-main', start: 'top 85%' } });
   }
