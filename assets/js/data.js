@@ -159,41 +159,41 @@ window.PROJECTS = [
     loop: 'assets/video/loop/shady.mp4'
   },
   {
-    id: 'draft-room', title: 'The Draft Room', kind: 'Brand identity', cats: ['brand', 'graphic'], color: 'ink', featured: true,
-    summary: 'A library of weave drafts where every printed pattern can also be woven.',
-    seo: "The Draft Room is a concept brand identity for a members' library of weave drafts, where every printed pattern follows real weaving logic and could be woven.",
-    about: "The Draft Room is a concept brand for a members' library of weave drafts, the drawings a weaver follows to make cloth. Every pattern across the identity follows real threading, tie-up, treadling and drawdown logic, so each printed pattern could also be woven.",
-    year: '2026', published: 'Oct 2026', tags: ['Brand identity', 'Typography', 'Pattern design'],
-    tools: ['Illustrator', 'Photoshop', 'Figma'],
-    img: 'assets/img/covers/draft-room.webp', w: 1616, h: 1264, coverCrop: true,
-    behance: 'https://www.behance.net/gallery/257811161/The-Draft-Room-Brand-Identity',
+    id: 'octave', title: 'OCTAVE', kind: 'Brand identity', cats: ['brand', 'graphic'], color: 'sun', featured: true,
+    summary: 'A brand for a small-gig app, where the O becomes an 8 of vibrating rings.',
+    seo: 'OCTAVE is a concept brand identity for a live-gig app for 18 to 25 year olds in Indian cities. The O becomes an 8 of vibrating rings that works as the logo, the app icon and the pattern behind posters, tickets and merch.',
+    about: 'OCTAVE is a concept app for finding small live gigs near you: cafe sets, rooftop shows, college fests and indie nights. It is built for 18 to 25 year olds in Indian cities who are tired of overpriced big concerts. The name comes from music. An octave is the same note, one level up, and OCTAVE takes your night out one level up.',
+    year: '2026', published: 'Dec 2026', tags: ['Brand identity', 'Logo design', 'Music branding'],
+    tools: ['Figma', 'Photoshop'],
+    img: 'assets/img/covers/octave.webp', w: 1616, h: 1264,
+    behance: 'https://www.behance.net/gallery/259549433/OCTAVE-Brand-identity-for-a-live-gig-app',
 
-    facts: [['Type', 'Concept brand identity'], ['Medium', 'Logo, print and brand guidelines'], ['Tools', 'Illustrator, Photoshop, Figma'], ['Published', 'Oct 2026']],
+    facts: [['Type', 'Concept brand identity'], ['Medium', 'Logo, posters, gig kit, merch, social and app'], ['Tools', 'Figma, Photoshop'], ['Published', 'Dec 2026']],
     writeup: [
-      { h: 'The challenge', p: ['A library of weave drafts needs an identity that can:'], list: ['Respect the structure of weaving instead of using textile motifs as decoration', 'Work across membership cards, stationery, archive boxes, signage and a cotton bag'] },
-      { h: 'The approach', p: ['I started with the draft itself. The wordmark, seal, monogram and repeat patterns all follow real weaving logic, so the printed system could also be woven.'] },
-      { h: 'The details', list: ['A Bodoni Moda wordmark with a woven seal and monogram', 'Five named colours: Kora, Neel, Siyahi, Sut and Zari', 'Matte gold used once on each object', 'Flat artwork separated into ink, foil and deboss layers', 'A 7-page guide covering the marks, colour, type, patterns and finishes'] }
+      { h: 'The challenge', p: ['A small-gig app for 18 to 25 year olds needs an identity that can:'], list: ['Feel like cafe sets, rooftop shows, college fests and indie nights, not overpriced big concerts', 'Work as one system across the logo, the app icon, posters, tickets and merch'] },
+      { h: 'The approach', p: ['I started from the name. An octave is the same note, one level up, so the "O" becomes an "8", for the eight notes of an octave, drawn as vibrating rings. The same rings work as the logo, the app icon and the pattern behind posters, tickets and merch.'] },
+      { h: 'The details', list: ['Four rings make one note, and a second set one level up completes the 8: eight rings for eight notes', 'Master, compact and micro versions of the mark, plus a loader turned 90 degrees', 'Three typefaces: Anybody Black for headlines, Familjen Grotesk for labels and the app, Instrument Serif Italic for the human voice', 'One loud colour: Volt green on Ink black', 'One ring, four patterns: a poster grid, a ripple field, a ticket perforation and a ring equaliser', 'Posters, a gig kit, merch, Instagram posts and app screens that share one mark and one voice'] }
     ],
-    credits: 'Concept project. Identity, patterns, artwork and brand system by Vivek Kumar. Mock-up imagery was created with ChatGPT from his prompts.',
-    role: ['Brand identity', 'Logo design', 'Typography', 'Pattern design', 'Brand applications', 'Brand guidelines'],
+    credits: 'Concept project. Not affiliated with any real app, venue or artist. Typefaces: Anybody, Familjen Grotesk and Instrument Serif (Google Fonts, SIL Open Font License). Mock-up scenes: blank backgrounds generated with Figma AI, then the real artwork was placed, fitted and lit in Photoshop.',
+    role: ['Brand identity', 'Logo design', 'Typography', 'Pattern design', 'Brand applications', 'App icon'],
     process: [
-      ['Draft logic', 'Threading, tie-up, treadling and drawdown'],
-      ['Marks', 'A wordmark, woven seal and monogram'],
-      ['System', 'Colour, typography and repeat patterns'],
-      ['Applications', 'Membership, stationery, archive, signage and bag'],
-      ['Guidelines', 'A 7-page guide to the complete system']
+      ['Idea', 'Same note, one level up'],
+      ['Mark', 'An 8 drawn as eight vibrating rings'],
+      ['System', 'Volt and Ink, three typefaces, four ring patterns'],
+      ['Applications', 'Posters, gig kit, merch and Instagram'],
+      ['App', 'An app icon and screens in the same voice']
     ],
     outcome: {
       note: 'A concept project, so these are the checks it is designed to pass, not live results.',
-      delivered: ['Wordmark, seal and monogram', 'Named colour and typography system', 'Repeat patterns based on real weave drafts', 'Membership, stationery, archive, signage and bag applications', 'A 7-page brand guide'],
-      measure: ['Can people understand the link between a weave draft and the identity without explanation', 'Does the wordmark and seal stay clear from a membership card to signage', 'Is the one-gold-finish rule used consistently across applications', 'Are the ink, foil and deboss layers clear enough for production handoff'],
-      shows: ['Building a brand system from its subject', 'Translating weaving logic into repeat patterns', 'Premium identity design with restrained colour and finish', 'Preparing flat artwork and brand guidelines']
+      delivered: ['Wordmark, 8 symbol and app icon', 'Master, compact and micro versions of the mark', 'Colour and typography system', 'Four ring patterns', 'Gig posters, a gig kit, merch and Instagram posts', 'Key app screens'],
+      measure: ['Does the 8 still read as the O in OCTAVE', 'Does the mark stay clear from a poster down to the four-ring micro version', 'Does Volt stay a signal instead of covering everything', 'Does a gig found in the app look the same on the poster and the ticket at the door'],
+      shows: ['Building a brand from the meaning of its name', 'One mark that works as logo, icon and pattern', 'Bold music branding for a young audience', 'Carrying one identity across print, merch and app']
     },
     gallery: [
-      ['assets/img/gallery/draft-room/01.webp', 1400, 947, 'The journey of a draft'],
-      ['assets/img/gallery/draft-room/02.webp', 1400, 1000, 'Wordmark, seal and monogram'],
-      ['assets/img/gallery/draft-room/03.webp', 1400, 1000, 'A pattern that can be woven'],
-      ['assets/img/gallery/draft-room/04.webp', 1400, 1226, 'The reading room']
+      ['assets/img/gallery/octave/01.webp', 1400, 900, 'Same note. One level up.'],
+      ['assets/img/gallery/octave/02.webp', 1400, 1400, 'One city. Eight rooms.'],
+      ['assets/img/gallery/octave/03.webp', 1400, 1400, 'Keep the stub.'],
+      ['assets/img/gallery/octave/04.webp', 1400, 1665, 'Wear it loud.']
     ]
   },
   {
@@ -235,6 +235,44 @@ window.PROJECTS = [
     ],
     video: { label: 'explainer film', items: [['1242492531', 1920, 1080, 'TRUEPOST explainer film']] },
     loop: 'assets/video/loop/truepost.mp4'
+  },
+  {
+    id: 'draft-room', title: 'The Draft Room', kind: 'Brand identity', cats: ['brand', 'graphic'], color: 'ink', featured: false,
+    summary: 'A library of weave drafts where every printed pattern can also be woven.',
+    seo: "The Draft Room is a concept brand identity for a members' library of weave drafts, where every printed pattern follows real weaving logic and could be woven.",
+    about: "The Draft Room is a concept brand for a members' library of weave drafts, the drawings a weaver follows to make cloth. Every pattern across the identity follows real threading, tie-up, treadling and drawdown logic, so each printed pattern could also be woven.",
+    year: '2026', published: 'Oct 2026', tags: ['Brand identity', 'Typography', 'Pattern design'],
+    tools: ['Illustrator', 'Photoshop', 'Figma'],
+    img: 'assets/img/covers/draft-room.webp', w: 1616, h: 1264, coverCrop: true,
+    behance: 'https://www.behance.net/gallery/257811161/The-Draft-Room-Brand-Identity',
+
+    facts: [['Type', 'Concept brand identity'], ['Medium', 'Logo, print and brand guidelines'], ['Tools', 'Illustrator, Photoshop, Figma'], ['Published', 'Oct 2026']],
+    writeup: [
+      { h: 'The challenge', p: ['A library of weave drafts needs an identity that can:'], list: ['Respect the structure of weaving instead of using textile motifs as decoration', 'Work across membership cards, stationery, archive boxes, signage and a cotton bag'] },
+      { h: 'The approach', p: ['I started with the draft itself. The wordmark, seal, monogram and repeat patterns all follow real weaving logic, so the printed system could also be woven.'] },
+      { h: 'The details', list: ['A Bodoni Moda wordmark with a woven seal and monogram', 'Five named colours: Kora, Neel, Siyahi, Sut and Zari', 'Matte gold used once on each object', 'Flat artwork separated into ink, foil and deboss layers', 'A 7-page guide covering the marks, colour, type, patterns and finishes'] }
+    ],
+    credits: 'Concept project. Identity, patterns, artwork and brand system by Vivek Kumar. Mock-up imagery was created with ChatGPT from his prompts.',
+    role: ['Brand identity', 'Logo design', 'Typography', 'Pattern design', 'Brand applications', 'Brand guidelines'],
+    process: [
+      ['Draft logic', 'Threading, tie-up, treadling and drawdown'],
+      ['Marks', 'A wordmark, woven seal and monogram'],
+      ['System', 'Colour, typography and repeat patterns'],
+      ['Applications', 'Membership, stationery, archive, signage and bag'],
+      ['Guidelines', 'A 7-page guide to the complete system']
+    ],
+    outcome: {
+      note: 'A concept project, so these are the checks it is designed to pass, not live results.',
+      delivered: ['Wordmark, seal and monogram', 'Named colour and typography system', 'Repeat patterns based on real weave drafts', 'Membership, stationery, archive, signage and bag applications', 'A 7-page brand guide'],
+      measure: ['Can people understand the link between a weave draft and the identity without explanation', 'Does the wordmark and seal stay clear from a membership card to signage', 'Is the one-gold-finish rule used consistently across applications', 'Are the ink, foil and deboss layers clear enough for production handoff'],
+      shows: ['Building a brand system from its subject', 'Translating weaving logic into repeat patterns', 'Premium identity design with restrained colour and finish', 'Preparing flat artwork and brand guidelines']
+    },
+    gallery: [
+      ['assets/img/gallery/draft-room/01.webp', 1400, 947, 'The journey of a draft'],
+      ['assets/img/gallery/draft-room/02.webp', 1400, 1000, 'Wordmark, seal and monogram'],
+      ['assets/img/gallery/draft-room/03.webp', 1400, 1000, 'A pattern that can be woven'],
+      ['assets/img/gallery/draft-room/04.webp', 1400, 1226, 'The reading room']
+    ]
   },
   {
     id: 'chashni', title: 'CHASHNI', kind: 'Social campaign + packaging', cats: ['brand', 'graphic', 'motion'], color: 'sun', featured: false,
