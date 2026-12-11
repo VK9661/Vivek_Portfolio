@@ -330,3 +330,58 @@ export function hoverVideo(scope, v) {
   if (FINE) { scope.addEventListener('pointerenter', play); scope.addEventListener('pointerleave', stop); }
   else if (window.ScrollTrigger) ScrollTrigger.create({ trigger: scope, start: 'top 75%', end: 'bottom 25%', onToggle: s => (s.isActive ? play() : stop()) });
 }
+
+/* ---------------------------------------------------------------- share
+   One small sheet for the whole site. Phones get the native share sheet;
+   everywhere else a popover opens beside the button: copy link, LinkedIn, WhatsApp, X, email. */
+const SITE = 'https://vivek-portfolio-beta-eight.vercel.app/';
+export const shareUrl = p => SITE + projectUrl(p.id);
+let sheet = null, opener = null;
+function closeShare(back) {
+  if (!sheet || sheet.hidden) return;
+  sheet.hidden = true; opener?.setAttribute('aria-expanded', 'false');
+  if (back) opener?.focus();
+  opener = null;
+}
+export function share(p, btn) {
+  const url = shareUrl(p), text = `${p.title}: ${p.kind}, by Vivek Kumar`;
+  if (navigator.share && matchMedia('(hover:none)').matches) { navigator.share({ title: p.title, text, url }).catch(() => {}); return; }
+  if (opener === btn && !sheet.hidden) { closeShare(true); return; }
+  if (!sheet) {
+    sheet = document.createElement('div'); sheet.className = 'share'; sheet.id = 'share'; sheet.setAttribute('role', 'dialog'); sheet.hidden = true;
+    document.body.append(sheet);
+    document.addEventListener('click', e => { if (sheet && !sheet.hidden && !sheet.contains(e.target) && !e.target.closest('[data-share]')) closeShare(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeShare(true); });
+    const follow = () => { if (sheet && !sheet.hidden) placeShare(); };
+    addEventListener('resize', follow);
+    addEventListener('scroll', follow, { passive: true });
+  }
+  const u = encodeURIComponent(url), t = encodeURIComponent(text);
+  sheet.setAttribute('aria-label', 'Share ' + p.title);
+  sheet.innerHTML = `
+    <p class="sh-h mono">Share · ${esc(p.title)}</p>
+    <button type="button" class="sh-copy"><span>Copy link</span><i aria-hidden="true">⧉</i></button>
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url=${u}" target="_blank" rel="noopener"><span>LinkedIn</span><i aria-hidden="true">↗</i></a>
+    <a href="https://wa.me/?text=${t}%20${u}" target="_blank" rel="noopener"><span>WhatsApp</span><i aria-hidden="true">↗</i></a>
+    <a href="https://x.com/intent/post?text=${t}&url=${u}" target="_blank" rel="noopener"><span>X</span><i aria-hidden="true">↗</i></a>
+    <a href="mailto:?subject=${encodeURIComponent(p.title + ' by Vivek Kumar')}&body=${t}%0A${u}"><span>Email</span><i aria-hidden="true">↗</i></a>`;
+  const cp = $('.sh-copy', sheet);
+  cp.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(url); } catch { const ta = document.createElement('textarea'); ta.value = url; document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+    cp.classList.add('ok'); $('span', cp).textContent = 'Link copied'; $('i', cp).textContent = '✓';
+  });
+  opener?.setAttribute('aria-expanded', 'false');
+  opener = btn; btn.setAttribute('aria-expanded', 'true');
+  sheet.hidden = false;
+  placeShare();
+  cp.focus();
+}
+// beside its button, kept on screen; opens upward when there is no room below; closes once the button leaves the screen
+function placeShare() {
+  const r = opener.getBoundingClientRect(), w = sheet.offsetWidth, h = sheet.offsetHeight;
+  if (r.bottom < 0 || r.top > innerHeight) { closeShare(); return; }
+  const x = Math.min(Math.max(12, r.right - w), innerWidth - w - 12);
+  const below = r.bottom + 10 + h < innerHeight;
+  sheet.style.left = x + 'px'; sheet.style.top = (below ? r.bottom + 10 : r.top - h - 10) + 'px';
+  sheet.dataset.up = below ? '0' : '1';
+}

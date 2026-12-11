@@ -2,7 +2,7 @@
    VIVEK KUMAR — v4 inner pages: works, project, about, services, contact
    Each page builds its DOM first, then boot() wires the shared motion.
    ===================================================================== */
-import { RM, FINE, A, $, $$, cover, asset, projects, projectUrl, pad, esc, CATS, CONTACT, chrome, boot, hoverPreview, hoverVideo } from './core.js';
+import { RM, FINE, A, $, $$, cover, asset, projects, projectUrl, pad, esc, CATS, CONTACT, chrome, boot, hoverPreview, hoverVideo, share } from './core.js';
 
 const page = document.body.dataset.page, P = projects();
 const ANIM = () => !RM && window.gsap;
@@ -22,12 +22,14 @@ function buildWorks() {
   const count = c => c === 'all' ? P.length : P.filter(p => p.cats.includes(c)).length;
   chips.innerHTML = [['all', 'All'], ...Object.entries(CATS)].map(([k, t]) => `<button type="button" class="chip" data-c="${k}" aria-pressed="${k === 'all'}">${t}<sup>${count(k)}</sup></button>`).join('');
   grid.innerHTML = P.map((p, i) => `
-    <article class="card" data-cats="${p.cats.join(' ')}">
+    <article class="card" data-cats="${p.cats.join(' ')}" style="--ar:${p.w}/${p.h}">
       <a href="${projectUrl(p.id)}" data-cursor="View">
         <span class="c-no mono">${pad(i + 1)} · ${esc(p.kind)}</span><div class="c-media" style="--ar:${p.w}/${p.h}"><img src="${cover(p.id)}" alt="" loading="lazy" width="${p.w}" height="${p.h}">${p.loop ? `<video src="${asset(p.loop)}" muted loop playsinline preload="none"></video>` : ''}</div>
         <div class="c-row"><h2 class="c-t">${esc(p.title)}<i>↗</i></h2><span class="c-y">${p.year}</span><p class="c-s">${esc(p.summary)}</p><div class="c-tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div></div>
       </a>
+      <div class="c-act"><a class="c-btn" href="${projectUrl(p.id)}" tabindex="-1" aria-hidden="true">View project<i>↗</i></a><button type="button" class="c-btn sh" data-share="${p.id}" aria-haspopup="dialog" aria-expanded="false" aria-label="Share ${esc(p.title)}">Share<i aria-hidden="true">⤴</i></button></div>
     </article>`).join('');
+  grid.addEventListener('click', e => { const b = e.target.closest('[data-share]'); if (b) share(P.find(q => q.id === b.dataset.share), b); });
   list.innerHTML = P.map((p, i) => `<li class="row" data-cats="${p.cats.join(' ')}"><a href="${projectUrl(p.id)}" data-img="${cover(p.id)}"><span class="no">${pad(i + 1)}</span><span class="t">${esc(p.title)}</span><span class="k">${esc(p.kind)}</span><span class="y">${p.year}<i>↗</i></span></a></li>`).join('');
 
   const views = $$('.views button'), pill = $('.views .pill');
@@ -167,12 +169,26 @@ function buildProject() {
     </div></div>
   </section>
 
+  <nav class="pj-dock" aria-label="Project actions">
+    <span class="mono pj-dock-t">${esc(p.title)}</span>
+    ${p.behance ? `<a class="d-btn" href="${p.behance}" target="_blank" rel="noopener">View full project<i aria-hidden="true">↗</i></a>` : ''}
+    <button type="button" class="d-btn ghost" data-share aria-haspopup="dialog" aria-expanded="false">Share<i aria-hidden="true">⤴</i></button>
+  </nav>
   <a class="next" href="${projectUrl(nx.id)}" data-cursor="Next">
     <p class="mono"><span>Next project</span><span>${pad((i + 1) % P.length + 1)} / ${pad(P.length)}</span></p>
     <p class="next-t">${esc(nx.title)}<i>→</i></p>
     <p class="mono" style="margin-top:14px;justify-content:flex-start">${esc(nx.kind)} · ${nx.year}</p>
     <span class="next-img"><img src="${cover(nx.id)}" alt="" loading="lazy"></span>
   </a>`;
+
+  /* action dock: rises once the cover is passed, steps aside for the next-project band */
+  const dock = $('.pj-dock');
+  $('[data-share]', dock).addEventListener('click', e => share(p, e.currentTarget));
+  const dockState = () => {
+    const cv = $('.pj-cover').getBoundingClientRect(), nxr = $('.next').getBoundingClientRect();
+    dock.classList.toggle('on', cv.top < innerHeight * .35 && nxr.top > innerHeight * .8);
+  };
+  addEventListener('scroll', dockState, { passive: true }); dockState();
 
   /* films load only on press */
   $$('.film .f').forEach(f => $('.play', f).addEventListener('click', () => {
@@ -184,6 +200,7 @@ function buildProject() {
   }));
 
   return () => {
+    ctx.lenis?.on('scroll', dockState);
     if (!ANIM()) return;
     const cv = $('.pj-cover');
     ctx.arrived.then(() => gsap.to(cv, { clipPath: 'inset(0% 0% 0% 0% round 8px)', duration: 1.8, ease: 'ease', delay: .3 }));
