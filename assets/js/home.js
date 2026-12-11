@@ -24,6 +24,29 @@ const { mouse, lenis, arrived } = boot();
 ring();
 if (RM || !window.gsap) $('.loader')?.remove();
 else home();
+reel();
+
+/* ---------------------------------------------------------------- showreel: loads only on press */
+function reel() {
+  const f = $('#reel .f');
+  if (!f) return;
+  const play = () => {
+    if ($('video', f)) return;
+    const v = document.createElement('video');
+    v.src = A + 'video/' + (innerWidth < 900 ? 'showreel-720' : 'showreel') + '.mp4';
+    v.controls = true; v.autoplay = true; v.playsInline = true; v.title = f.dataset.t;
+    f.replaceChildren(v); v.focus({ preventScroll: true });
+  };
+  $('.play', f).addEventListener('click', play);
+  $('[data-reel]')?.addEventListener('click', e => {
+    e.preventDefault(); e.stopPropagation();   // core.js would otherwise scroll to the section top instead
+    // land with the film centred, and measure again on arrival in case the layout above moved
+    const at = () => f.getBoundingClientRect().top + scrollY - Math.max(0, (innerHeight - f.offsetHeight) / 2);
+    if (lenis) lenis.scrollTo(at(), { duration: 1.2, onComplete: () => { if (Math.abs(at() - scrollY) > 4) lenis.scrollTo(at(), { duration: .5 }); } });
+    else f.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' });
+    play();
+  });
+}
 
 /* ---------------------------------------------------------------- ring */
 function ring() {
