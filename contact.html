@@ -59,9 +59,13 @@
       <button class="btn" type="submit"><span class="r" data-r="Open the draft">Open the draft</span><i class="arr">↗</i></button>
     </form>
     <div class="side">
-      <div data-up=":scope > *">
-        <p class="mono label" style="margin-bottom:16px">Downloads</p>
-        <div class="dl"><a href="assets/cv/Vivek_Kumar_CV.pdf" download>CV <i>↓</i></a><a href="assets/cv/Vivek_Kumar_Portfolio.pdf" download>Portfolio PDF <i>↓</i></a></div>
+      <div>
+        <p class="mono label" style="margin-bottom:16px">Résumé and portfolio</p>
+        <div class="dl" data-up=":scope > div">
+          <div class="dl-r"><a class="dl-v" href="assets/cv/Vivek_Kumar_Resume.pdf" target="_blank" rel="noopener"><span>Résumé<small>The designed one-pager</small></span><i>↗</i><span class="sr"> (PDF, opens in a new tab)</span></a><a class="dl-d" href="assets/cv/Vivek_Kumar_Resume.pdf" download aria-label="Download résumé (PDF)" title="Download">↓</a></div>
+          <div class="dl-r"><a class="dl-v" href="assets/cv/Vivek_Kumar_CV.pdf" target="_blank" rel="noopener"><span>Plain text version<small>For hiring systems</small></span><i>↗</i><span class="sr"> (PDF, opens in a new tab)</span></a><a class="dl-d" href="assets/cv/Vivek_Kumar_CV.pdf" download aria-label="Download plain text résumé (PDF)" title="Download">↓</a></div>
+          <div class="dl-r"><a class="dl-v" href="assets/cv/Vivek_Kumar_Portfolio.pdf" target="_blank" rel="noopener"><span>Portfolio PDF<small>15 boards, 10 projects</small></span><i>↗</i><span class="sr"> (PDF, opens in a new tab)</span></a><a class="dl-d" href="assets/cv/Vivek_Kumar_Portfolio.pdf" download aria-label="Download portfolio (PDF)" title="Download">↓</a></div>
+        </div>
       </div>
       <dl class="kv" data-up=":scope > div">
         <div><dt class="mono">Open to</dt><dd>Full-time design roles and freelance projects</dd></div>
