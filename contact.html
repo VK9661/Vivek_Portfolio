@@ -24,40 +24,39 @@
 <meta name="twitter:title" content="Contact | Vivek Kumar">
 <meta name="twitter:description" content="Get in touch with Vivek Kumar about a design role, a freelance project or a question.">
 <meta name="twitter:image" content="https://vivek-portfolio-beta-eight.vercel.app/assets/img/share/portfolio.jpg?v=6">
-<script>document.documentElement.classList.remove('no-js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('rm');try{if(sessionStorage.getItem('vk-pt')&&!document.documentElement.classList.contains('rm')){document.documentElement.classList.add('pt-in');document.documentElement.setAttribute('data-pt-l',sessionStorage.getItem('vk-pt-l')||'')}}catch(e){}</script>
+<script>document.documentElement.classList.remove('no-js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('rm');try{if(sessionStorage.getItem('vk-pt')&&!document.documentElement.classList.contains('rm')){var d=document.documentElement,q=sessionStorage.getItem('vk-pt').split('|');d.classList.add('pt-in');if(q[1]){d.classList.add('pt-p');d.style.setProperty('--pt-c',sessionStorage.getItem('vk-pt-c')||'');d.style.setProperty('--pt-i','url("'+new URL('assets/img/covers/'+encodeURIComponent(q[1])+'.webp',location.href).href+'")')}else d.setAttribute('data-pt-l',sessionStorage.getItem('vk-pt-l')||'')}}catch(e){}</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/vamos.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/sk-modernist-regular.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="https://cdn.fontshare.com/wf/DK2FOA46SRWJ5HXWWU5TK4N4CMHYD236/FPEAXZZSH5L2K5MTJFRIWD2MC32IJMN3/THOOS4VOCKT7H2XEB27NQDYM2NYS4AAR.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="https://cdn.fontshare.com/wf/NWBQYJIM7GCZ5XWD7D26ARB3VDY55ZRT/K63EV2KZIGKLE7RANQ2U42S6SVHU5RJ7/X6XYTKIVDUW7GZTZPZNN4EUM5KH54KHF.woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/v4.css">
 </head>
 <body data-page="contact">
 <div class="cursor" aria-hidden="true"><span class="c-dot"></span></div>
-<canvas class="fx" id="fx" aria-hidden="true"></canvas>
 <header class="top"></header>
 <main id="top">
   <section class="ct-hero" aria-labelledby="pt">
-    <div class="crumb" data-in style="display:flex;justify-content:space-between;gap:20px"><p class="mono">05 · Contact</p><p class="mono note">Got a role, a project or just a question?</p></div>
+    <div class="ct-l">
     <h1 id="pt" class="hello pg-title"><span class="sr">Say hello.</span><span class="ln" aria-hidden="true"><span data-chars>Say</span></span><span class="ln" aria-hidden="true"><span data-chars data-dot>hello</span></span></h1>
+    <p class="ct-p">Got a role, a project or just a question? Write it on the postcard, or email me directly.</p>
     <div class="ct-mail" data-in>
-      <p class="mono note">Write to me</p>
       <a class="big" id="mail" href="mailto:vivekgupta9661@gmail.com" data-cursor="Write">vivekgupta9661@gmail.com</a>
       <button class="btn ghost copy" type="button" id="copy"><span class="r" data-r="Copy email">Copy email</span><i class="arr">⧉</i><span class="toast" role="status" aria-live="polite">Copied</span></button>
     </div>
+    </div>
+    <div class="pc-w"><form class="form pc" id="form" novalidate aria-label="Write a postcard to Vivek">
+      <div class="pc-m"><label for="msg">Dear Vivek,</label><textarea id="msg" name="msg" rows="6" placeholder="What’s on your mind?" required></textarea></div>
+      <div class="pc-a">
+        <div class="pc-s" aria-hidden="true"><svg class="pc-k" viewBox="0 0 200 90"><g fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="45" cy="45" r="40"/><circle cx="45" cy="45" r="28"/><path d="M92 20q14-9 28 0t28 0 28 0 22-2M92 37q14-9 28 0t28 0 28 0 22-2M92 54q14-9 28 0t28 0 28 0 22-2M92 71q14-9 28 0t28 0 28 0 22-2"/></g><text x="45" y="42" text-anchor="middle">INDIA</text><text x="45" y="57" text-anchor="middle">2026</text></svg><div class="pc-t"><b>VK</b><span>Design post</span></div></div>
+        <label>From<input name="name" autocomplete="name" placeholder="Your name" required></label>
+        <label>Reply to<input name="email" type="email" autocomplete="email" placeholder="Your email" required></label>
+      </div>
+      <p class="err" id="err" role="alert"></p>
+      <div class="ok" id="ok" tabindex="-1" role="status" hidden><b>Your draft is ready.</b> Your email app should now be open with the message filled in. Press send there and I’ll reply soon. Nothing opened? Write to <a class="ul" href="mailto:vivekgupta9661@gmail.com">vivekgupta9661@gmail.com</a>.</div>
+      <div class="pc-f"><button class="btn" type="submit"><span class="r" data-r="Open the draft">Open the draft</span><i class="arr">↗</i></button><p>Opens a draft in your email app. Nothing is sent from this page.</p></div>
+    </form></div>
   </section>
 
   <section class="ct-grid" aria-label="Get in touch">
-    <form class="form" id="form" novalidate>
-      <p class="mono label">Draft an email</p>
-      <h2 class="split">Prefer to write here?</h2>
-      <p>This opens a draft in your email app. Nothing is sent from this page.</p>
-      <label class="fld"><span>Your name</span><input name="name" autocomplete="name" placeholder=" " required></label>
-      <label class="fld"><span>Your email</span><input name="email" type="email" autocomplete="email" placeholder=" " required></label>
-      <label class="fld"><span>What’s on your mind?</span><textarea name="msg" rows="4" placeholder=" " required></textarea></label>
-      <p class="err" id="err" role="alert"></p>
-      <div class="ok" id="ok" tabindex="-1" role="status" hidden><b>Your draft is ready.</b> Your email app should now be open with the message filled in. Press send there and I’ll reply soon. Nothing opened? Write to <a class="ul" href="mailto:vivekgupta9661@gmail.com">vivekgupta9661@gmail.com</a>.</div>
-      <button class="btn" type="submit"><span class="r" data-r="Open the draft">Open the draft</span><i class="arr">↗</i></button>
-    </form>
     <div class="side">
       <div>
         <p class="mono label" style="margin-bottom:16px">Résumé and portfolio</p>
@@ -86,7 +85,6 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Flip.min.js"></script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
 <script type="module" src="assets/js/pages.js"></script>
 </body>
 </html>

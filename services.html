@@ -24,25 +24,23 @@
 <meta name="twitter:title" content="Services | Vivek Kumar">
 <meta name="twitter:description" content="Website and mobile app design, brand identity, social media creatives, posters and ads, motion and video by Vivek Kumar.">
 <meta name="twitter:image" content="https://vivek-portfolio-beta-eight.vercel.app/assets/img/share/portfolio.jpg?v=6">
-<script>document.documentElement.classList.remove('no-js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('rm');try{if(sessionStorage.getItem('vk-pt')&&!document.documentElement.classList.contains('rm')){document.documentElement.classList.add('pt-in');document.documentElement.setAttribute('data-pt-l',sessionStorage.getItem('vk-pt-l')||'')}}catch(e){}</script>
+<script>document.documentElement.classList.remove('no-js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('rm');try{if(sessionStorage.getItem('vk-pt')&&!document.documentElement.classList.contains('rm')){var d=document.documentElement,q=sessionStorage.getItem('vk-pt').split('|');d.classList.add('pt-in');if(q[1]){d.classList.add('pt-p');d.style.setProperty('--pt-c',sessionStorage.getItem('vk-pt-c')||'');d.style.setProperty('--pt-i','url("'+new URL('assets/img/covers/'+encodeURIComponent(q[1])+'.webp',location.href).href+'")')}else d.setAttribute('data-pt-l',sessionStorage.getItem('vk-pt-l')||'')}}catch(e){}</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/vamos.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/sk-modernist-regular.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="https://cdn.fontshare.com/wf/DK2FOA46SRWJ5HXWWU5TK4N4CMHYD236/FPEAXZZSH5L2K5MTJFRIWD2MC32IJMN3/THOOS4VOCKT7H2XEB27NQDYM2NYS4AAR.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="https://cdn.fontshare.com/wf/NWBQYJIM7GCZ5XWD7D26ARB3VDY55ZRT/K63EV2KZIGKLE7RANQ2U42S6SVHU5RJ7/X6XYTKIVDUW7GZTZPZNN4EUM5KH54KHF.woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/v4.css">
 </head>
 <body data-page="services">
 <div class="cursor" aria-hidden="true"><span class="c-dot"></span></div>
-<canvas class="fx" id="fx" aria-hidden="true"></canvas>
 <header class="top"></header>
 <main id="top">
-  <section class="pg-hero" aria-labelledby="pt">
-    <div class="crumb" data-in><p class="mono">04 · Services</p></div>
-    <h1 id="pt" class="pg-title"><span class="ln"><span>Services</span></span></h1>
-    <div class="pg-intro" data-in><p>Graphic design, UI/UX design, motion graphics and video editing: websites, mobile apps, brand identities, social media creatives, posters and ads, and motion pieces.</p><p class="mono note">Six services, listed below<br>↓</p></div>
+  <section class="sv" aria-labelledby="pt">
+    <div class="hd">
+      <h1 id="pt" class="pg-title"><span class="ln"><span>Services</span></span></h1>
+      <p class="hd-p" data-in><span>Six things I can do for your brand or product, from the first sketch to the final file.</span></p>
+    </div>
+    <ul class="sv-f" id="svf"></ul>
   </section>
-
-  <section class="svc" id="svc" aria-label="What I offer"></section>
 
   <section class="proc" aria-labelledby="prh">
     <div class="pr-pin">
@@ -69,7 +67,6 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Flip.min.js"></script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
 <script type="module" src="assets/js/pages.js"></script>
 </body>
 </html>
