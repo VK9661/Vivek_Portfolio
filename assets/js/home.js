@@ -105,10 +105,10 @@ function home() {
       const a = word.getBoundingClientRect(), o = svg.getBoundingClientRect(), b = $('.lg-t').getBoundingClientRect(), k = b.width / a.width;
       gsap.timeline({ delay: .35, onStart: () => ld.classList.add('out'), onComplete: () => { document.documentElement.classList.remove('first'); lenis.start(); ScrollTrigger.refresh(); } })
         .to(svg, { x: b.left - o.left - (a.left - o.left) * k, y: b.top + b.height / 2 - o.top - (a.top - o.top + a.height / 2) * k, scale: k, transformOrigin: '0 0', duration: 1.05, ease: 'ease' }, .18)
-        .to(ld, { backgroundColor: 'rgba(10,10,11,0)', duration: .6, ease: 'power2.inOut' }, .58)
+        .to(ld, { backgroundColor: document.documentElement.classList.contains('light') ? 'rgba(255,255,255,0)' : 'rgba(10,10,11,0)', duration: .6, ease: 'power2.inOut' }, .58)
         .add(reveal, .63)
         .set('.top', { autoAlpha: 1 }).set(ld, { display: 'none' }, '<')
-        .from('.status, .menu-btn', { autoAlpha: 0, duration: .5 }, '<');
+        .from('.status, .top-r > *', { autoAlpha: 0, duration: .5 }, '<');
     });
   }
 

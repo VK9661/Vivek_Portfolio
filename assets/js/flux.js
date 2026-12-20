@@ -5,7 +5,7 @@ const VS = `#version 300 es
 in vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
 const FS = `#version 300 es
 precision highp float;precision highp int;
-uniform vec2 uRes;uniform float uTime,uSpeed,uScale,uRim,uMaxHalf,uLine,uReveal;uniform vec3 uA,uB;uniform vec4 uMag,uSwirl;out vec4 o;
+uniform vec2 uRes;uniform float uTime,uSpeed,uScale,uRim,uMaxHalf,uLine,uReveal,uInk;uniform vec3 uA,uB;uniform vec4 uMag,uSwirl;out vec4 o;
 float hash(vec3 q){q=fract(q*.1031);q+=dot(q,q.zyx+33.33);return fract((q.x+q.y)*q.z);}
 float smn(float a,float b,float k){return -k*log2(exp2(-a/k)+exp2(-b/k));}
 float sl(float a,float b,float w){return mix(a,b,(sin(w*3.14159265-1.5707963)+1.)/2.);}
@@ -23,8 +23,8 @@ void main(){
  float band=5.*uRim*(1.-max(gap/(uRim*.5),px/uMaxHalf)),rev=smoothstep(.2,.85,pull);
  float lit=clamp(band-vn(p+dir*k*.5,60.,12.)*1.5*(1.-rev*.75),0.,1.),gl=pow(lit,2.5)*2.*(1.+rev*.25);
  float core=smoothstep(uLine+.75,uLine-.75,px)*max(smoothstep(.08,.6,gl),rev),sh=clamp(gl,0.,1.);
- float e=max(sh*sh,core*.85)*uReveal;vec3 c=mix(uA,uB,smoothstep(.35,.75,clamp(.5+(a-b)*.8,0.,1.)))*e;
- o=vec4(c,max(c.r,max(c.g,c.b)));}`;
+ float e=max(sh*sh,core*.85)*uReveal;e=mix(e,min(1.,e*1.7),uInk);vec3 c=mix(uA,uB,smoothstep(.35,.75,clamp(.5+(a-b)*.8,0.,1.)))*e;
+ o=vec4(c,mix(max(c.r,max(c.g,c.b)),e,uInk));}`;
 
 export function flux(box, { a = [1, .29, .11], b = [.93, .92, .9], speed = .22, scale = 1.25, still = false } = {}) {
   const cv = document.createElement('canvas'), gl = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false });
@@ -37,7 +37,10 @@ export function flux(box, { a = [1, .29, .11], b = [.93, .92, .9], speed = .22, 
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
   const U = new Proxy({}, { get: (o, k) => o[k] ??= gl.getUniformLocation(pr, k) });
-  gl.uniform3fv(U.uA, a); gl.uniform3fv(U.uB, b); gl.uniform1f(U.uSpeed, speed); gl.uniform1f(U.uScale, scale); gl.uniform1f(U.uRim, .15);
+  /* on paper (light mode) the pale lines become ink */
+  const tone = () => { const l = document.documentElement.classList.contains('light'); gl.uniform3fv(U.uA, a); gl.uniform3fv(U.uB, l ? [.04, .04, .045] : b); gl.uniform1f(U.uInk, l ? 1 : 0); };
+  tone(); addEventListener('vk-mode', () => { tone(); draw(); });
+  gl.uniform1f(U.uSpeed, speed); gl.uniform1f(U.uScale, scale); gl.uniform1f(U.uRim, .15);
   const ptr = { x: 0, y: 0, on: false }, mg = { x: 0, y: 0, k: 0 }, sw = { x: 0, y: 0, age: 9 };
   let time = 3, rev = still ? 1 : 0, dpr = 1, raf = 0, last = 0, seen = true;
   const draw = () => {

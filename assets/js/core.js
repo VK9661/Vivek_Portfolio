@@ -3,6 +3,7 @@
    chrome (top bar, menu, contact + footer), smooth scroll, cursor, logo,
    reveals, page transitions
    ===================================================================== */
+import { mode } from './sky.js';
 export const RM = document.documentElement.classList.contains('rm');
 export const FINE = matchMedia('(hover:hover) and (pointer:fine)').matches;
 export const S = '';
@@ -39,7 +40,8 @@ export function chrome(page) {
   if (top) top.innerHTML = `
     <a class="logo" href="index.html"><span class="sr">Vivek Kumar, home</span><span class="lg-t" aria-hidden="true">Vivek Kumar</span></a>
     <p class="status mono"><i></i>Open to roles and freelance</p>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span class="mb-t" aria-hidden="true"><span>Menu</span><span>Close</span></span><i class="mb-i" aria-hidden="true"></i></button>`;
+    <div class="top-r"><button class="mode" type="button" aria-label="Switch to light mode"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z"/></svg></button>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span class="mb-t" aria-hidden="true"><span>Menu</span><span>Close</span></span><i class="mb-i" aria-hidden="true"></i></button></div>`;
   document.body.insertAdjacentHTML('beforeend', `
     <div class="menu" id="menu" hidden>
       <div class="m-scrim"></div><i class="m-l"></i><i class="m-l"></i>
@@ -100,6 +102,7 @@ export function chrome(page) {
   btn?.addEventListener('click', () => toggle(btn.getAttribute('aria-expanded') !== 'true'));
   $('.m-scrim', menu).addEventListener('click', () => toggle(false));
   addEventListener('keydown', e => { if (e.key === 'Escape') toggle(false); });
+  mode();
 }
 
 /* the bubble's refraction: a small map says how far each point bends, and red, green and blue bend by
@@ -170,7 +173,7 @@ export function boot() {
       const t = e.target, c = t.closest('[data-cursor]');
       tro = 0;
       if (c) { td = 112; tro = 1; const w = ringText(c.dataset.cursor); if (tp.textContent !== w) tp.textContent = w; }
-      else if (t.closest('.btn,[data-mag]')) td = 26;
+      else if (t.closest('.btn,.menu-btn,.mode,[data-mag]')) td = 26;
       else if (t.closest('a,button,input,textarea,label,select')) td = 68;
       else if (t.closest(BIG)) td = 124;
       else td = 44;

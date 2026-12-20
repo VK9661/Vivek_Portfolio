@@ -119,7 +119,7 @@ function buildProject() {
     <div class="steps" id="steps"><i class="bar"></i>${p.process.map(([n, d], k) => `<div class="step"><span class="mono">${pad(k + 1)}</span><b>${esc(n)}</b><p>${esc(d)}</p></div>`).join('')}</div>
   </section>
 
-  <section class="sec" aria-labelledby="o-h" style="background:var(--bg-2);border-block:1px solid var(--line)">
+  <section class="sec" aria-labelledby="o-h" style="background:var(--veil);border-block:1px solid var(--line)">
     <div class="sec-grid"><p class="mono label">Outcome</p><div><h2 id="o-h" class="h-sec split">What came out of it</h2><p class="oc-note">${esc(p.outcome.note)}</p></div></div>
     <div class="oc" data-up=":scope > div">
       <div><h3>What I delivered</h3><ul>${p.outcome.delivered.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
