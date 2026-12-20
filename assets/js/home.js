@@ -43,13 +43,14 @@ function whatIDo() {
   const rest = () => set(mouse.matches ? -1 : 0);
   const mode = () => { wd.classList.toggle('hov', mouse.matches); rest(); };
   mode(); mouse.addEventListener('change', mode);
+  let gone = 0;   // a short wait, so going straight from one line to the next does not close and reopen
   bs.forEach((b, k) => {
     // real pointer movement only: a line scrolling in under a resting mouse must stay closed
-    b.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && (e.movementX || e.movementY)) set(k); });
+    b.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && (e.movementX || e.movementY)) { clearTimeout(gone); set(k); } });
+    b.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && mouse.matches) { clearTimeout(gone); gone = setTimeout(rest, 90); } });
     b.addEventListener('focus', () => { if (b.matches(':focus-visible')) set(k); });
     b.addEventListener('click', () => set(k));
   });
-  list.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && mouse.matches) rest(); });
   list.addEventListener('focusout', e => { if (mouse.matches && !list.contains(e.relatedTarget) && !list.matches(':hover')) rest(); });
   if (STILL) return;
   new IntersectionObserver(e => { seen = e.at(-1).isIntersecting; run(); }, { rootMargin: '10% 0px' }).observe($('.wd-l'));
