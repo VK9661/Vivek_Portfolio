@@ -25,7 +25,7 @@ const STAGE = {
 };
 export const stage = id => { const n = (projects().find(p => p.id === id) || { title: '' }).title, [t, l, em, ew] = STAGE[id] || ['#FF4A1C', 0, n.length * .78, Math.max(...n.split(' ').map(w => w.length)) * .78]; return { t, ink: l ? '#F8F4EA' : '#0A0A0B', light: !!l, em, ew }; };
 export const CATS ={ ux: 'UI/UX', brand: 'Brand', graphic: 'Graphic', motion: 'Motion' };
-const C = window.CONTACT || { email: 'vivekgupta9661@gmail.com', behance: 'https://www.behance.net/vivekgupta143', book: 'https://www.behance.net/gallery/257604137/Viveks-Portfolio-2026-Brand-UIUX-Motion', linkedin: 'https://www.linkedin.com/in/vivek-kumar-9641312a8', instagram: 'https://www.instagram.com/16__vivek__' };
+const C = window.CONTACT || { email: 'vivekgupta9661@gmail.com', behance: 'https://www.behance.net/vivekgupta143', book: 'https://www.behance.net/gallery/257604137/Viveks-Portfolio-2026-Brand-UIUX-Motion', linkedin: 'https://www.linkedin.com/in/vivek-kumar-9641312a8', instagram: 'https://www.instagram.com/__vivid.vivek__' };
 export const CONTACT = C;
 
 const NAV = [['works', 'Works', 'works.html'], ['about', 'About', 'about.html'], ['services', 'Services', 'services.html'], ['contact', 'Contact', 'contact.html']];
