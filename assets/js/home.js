@@ -94,17 +94,18 @@ function home() {
   if (!first) { $('.loader')?.remove(); sessionStorage.setItem('vk-seen', '1'); arrived.then(reveal); }
   else {
     gsap.set('.top', { autoAlpha: 0 });
-    /* intro: the name is drawn letter by letter with trim paths (CSS, see .ld), then it travels into the top bar and becomes the logo.
+    /* intro: "Vivek Kumar" and "Portfolio" are drawn letter by letter with trim paths (CSS, see .ld); then the second line is
+       wiped away the same way while the name travels into the top bar and becomes the logo.
        Way of drawing picked by Vivek from Form&Fun Studio (formandfun.co). */
-    const ld = $('.loader'), svg = $('.ld', ld), word = $('.ld-m', svg), last = $$('path', word).at(-1);
+    const ld = $('.loader'), svg = $('.ld', ld), word = $('.ld-m', svg), last = $$('.ld-b path', svg).at(-1);
     const drawn = new Promise(r => { last.addEventListener('animationend', r, { once: true }); setTimeout(r, 4500); });
     Promise.all([document.fonts.ready, headline, drawn]).then(() => {
       sessionStorage.setItem('vk-seen', '1');
       const a = word.getBoundingClientRect(), o = svg.getBoundingClientRect(), b = $('.lg-t').getBoundingClientRect(), k = b.width / a.width;
-      gsap.timeline({ delay: .25, onComplete: () => { document.documentElement.classList.remove('first'); lenis.start(); ScrollTrigger.refresh(); } })
-        .to(svg, { x: b.left - o.left - (a.left - o.left) * k, y: b.top + b.height / 2 - o.top - (a.top - o.top + a.height / 2) * k, scale: k, transformOrigin: '0 0', duration: 1.05, ease: 'ease' })
-        .to(ld, { backgroundColor: 'rgba(10,10,11,0)', duration: .6, ease: 'power2.inOut' }, .4)
-        .add(reveal, .45)
+      gsap.timeline({ delay: .35, onStart: () => ld.classList.add('out'), onComplete: () => { document.documentElement.classList.remove('first'); lenis.start(); ScrollTrigger.refresh(); } })
+        .to(svg, { x: b.left - o.left - (a.left - o.left) * k, y: b.top + b.height / 2 - o.top - (a.top - o.top + a.height / 2) * k, scale: k, transformOrigin: '0 0', duration: 1.05, ease: 'ease' }, .18)
+        .to(ld, { backgroundColor: 'rgba(10,10,11,0)', duration: .6, ease: 'power2.inOut' }, .58)
+        .add(reveal, .63)
         .set('.top', { autoAlpha: 1 }).set(ld, { display: 'none' }, '<')
         .from('.status, .menu-btn', { autoAlpha: 0, duration: .5 }, '<');
     });
