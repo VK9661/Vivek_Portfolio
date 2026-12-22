@@ -4,7 +4,7 @@ Apps such as WhatsApp, LinkedIn and X read the og: tags in a page's <head> and d
 JavaScript, so every project needs its own static page with its own tags.
 
 It writes:
-  assets/img/share/portfolio.jpg   preview of the portfolio link, from tools/og-portfolio.html (3D ribbon, images in tools/og-src/)
+  assets/img/share/portfolio.jpg   preview of the portfolio link: a finished Blender picture (glass folder, 23 Dec 2026). This script never redraws it
   assets/img/share/<id>.jpg        preview of each project, from tools/og.html?id=<id>
   project-<id>.html                project.html with that project's title, description and
                                    preview image in the head, and data-id on <body>
@@ -53,10 +53,9 @@ def meta(page, key, value, attr='property'):
 def main():
     P = projects()
     if '--pages' not in sys.argv:
-        render('', SHARE / 'portfolio.jpg', 'og-portfolio.html')
         for p in P:
             render('?id=' + p['id'], SHARE / (p['id'] + '.jpg'))
-        print('previews:', len(P) + 1)
+        print('previews:', len(P))
 
     tpl = (ROOT / 'project.html').read_text(encoding='utf-8')
     for p in P:

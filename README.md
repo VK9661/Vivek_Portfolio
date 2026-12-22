@@ -57,7 +57,7 @@ Then open http://localhost:5173.
 
 ## Link previews
 
-WhatsApp, LinkedIn, X and similar apps build a link's preview card from the `og:` and `twitter:` tags in the page's `<head>`. They don't run JavaScript, so the main pages share `assets/img/share/portfolio.jpg` and each project has its own static page with its own image. Bump `V` in `build-share.py` (and the `?v=` on the main pages) when the images change.
+WhatsApp, LinkedIn, X and similar apps build a link's preview card from the `og:` and `twitter:` tags in the page's `<head>`. They don't run JavaScript, so the main pages share `assets/img/share/portfolio.jpg` and each project has its own static page with its own image. `portfolio.jpg` is a finished Blender picture (glass folder, 23 Dec 2026); the script never redraws it, and `tools/og-portfolio.html` is the older ribbon. When it changes, bump the `?v=` on the main pages. When project images change, bump `V` in `build-share.py`.
 
 ## Design (v5, live 2026-12-20)
 
