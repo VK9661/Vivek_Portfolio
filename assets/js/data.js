@@ -174,7 +174,7 @@ window.PROJECTS = [
       { h: 'The approach', p: ['I started from the name. An octave is the same note, one level up, so the "O" becomes an "8", for the eight notes of an octave, drawn as vibrating rings. The same rings work as the logo, the app icon and the pattern behind posters, tickets and merch.'] },
       { h: 'The details', list: ['Four rings make one note, and a second set one level up completes the 8: eight rings for eight notes', 'Master, compact and micro versions of the mark, plus a loader turned 90 degrees', 'Three typefaces: Anybody Black for headlines, Familjen Grotesk for labels and the app, Instrument Serif Italic for the human voice', 'One loud colour: Volt green on Ink black', 'One ring, four patterns: a poster grid, a ripple field, a ticket perforation and a ring equaliser', 'Posters, a gig kit, merch, Instagram posts and app screens that share one mark and one voice'] }
     ],
-    credits: 'Concept project. Not affiliated with any real app, venue or artist. Typefaces: Anybody, Familjen Grotesk and Instrument Serif (Google Fonts, SIL Open Font License). Mock-up scenes: blank backgrounds generated with Figma AI, then the real artwork was placed, fitted and lit in Photoshop.',
+    credits: 'Concept project. Not affiliated with any real app, venue or artist. Typefaces: Anybody, Familjen Grotesk and Instrument Serif (Google Fonts, SIL Open Font License). Concept, logo, identity and artwork by Vivek Kumar. The empty mock-up backgrounds were made with Figma AI to save time, and I placed and lit the artwork in Photoshop.',
     role: ['Brand identity', 'Logo design', 'Typography', 'Pattern design', 'Brand applications', 'App icon'],
     process: [
       ['Idea', 'Same note, one level up'],
@@ -212,7 +212,7 @@ window.PROJECTS = [
       { h: 'The approach', p: ['Two independent sources before any cash posts. The cashier types the slip amount blind, before the machine total appears, and it has to match the count. The customer confirms the name and amount on their own screen, in Hindi first. When everything matches, nothing extra is asked of the cashier. When it doesn’t, the layout itself changes.'] },
       { h: 'The details', list: ['Quiet when right, impossible to miss when wrong: a hatched lock bar replaces the action bar and the Post button disappears', 'Three ways out: re-enter the slip, recount the notes, or ask the manager, who approves from a phone with the amount written on the button', 'A customer display in Hindi first, with the amount in words and the account half hidden', 'A design system in Figma: 30 colour variables in Light and Dark modes, IBM Plex Sans, Devanagari and Mono, Indian lakh and crore formatting', 'Match, Hold and Lock always carry an icon and words, never colour alone, and all 40 text and background pairs pass WCAG contrast', 'A clickable prototype and a 54-second explainer film'] }
     ],
-    credits: 'Concept project. Kalpit Bank and every person, account and number shown are fictional. Desk research from 18 public sources, with no interviews; the personas are fictional profiles built from them. The slip and counting-machine photos and the persona portraits were generated with Figma AI. The explainer motion was made with Claude (AI) from my Figma screens, with an AI voice-over from ElevenLabs. Music: “Happy World – Light Ethnic Electronic Music” by Sonican, via Pixabay (Pixabay Content License).',
+    credits: 'Concept project. Kalpit Bank and every person, account and number shown are fictional. Research, idea, UX, UI and design system by Vivek Kumar, made in Figma. The research uses 18 public sources and no interviews; the personas are fictional profiles built from them. AI tools helped me work faster on the supporting parts: the photos and portraits (Figma AI), and the motion and voice-over (ElevenLabs) of the explainer film, which is built from my Figma screens. Music: “Happy World – Light Ethnic Electronic Music” by Sonican, via Pixabay (Pixabay Content License).',
     role: ['Desk research', 'Personas', 'User flows', 'Design system', 'UI design', 'Hindi and English UI', 'Accessibility', 'Prototyping', 'Explainer film'],
     process: [
       ['Research', '18 public sources, 9 error types, 3 users'],
@@ -252,7 +252,7 @@ window.PROJECTS = [
       { h: 'The approach', p: ['I started with the draft itself. The wordmark, seal, monogram and repeat patterns all follow real weaving logic, so the printed system could also be woven.'] },
       { h: 'The details', list: ['A Bodoni Moda wordmark with a woven seal and monogram', 'Five named colours: Kora, Neel, Siyahi, Sut and Zari', 'Matte gold used once on each object', 'Flat artwork separated into ink, foil and deboss layers', 'A 7-page guide covering the marks, colour, type, patterns and finishes'] }
     ],
-    credits: 'Concept project. Identity, patterns, artwork and brand system by Vivek Kumar. Mock-up imagery was created with ChatGPT from his prompts.',
+    credits: 'Concept project. Idea, identity, patterns, artwork and brand system by Vivek Kumar. The mock-up scenes were made with AI (ChatGPT) to save time.',
     role: ['Brand identity', 'Logo design', 'Typography', 'Pattern design', 'Brand applications', 'Brand guidelines'],
     process: [
       ['Draft logic', 'Threading, tie-up, treadling and drawdown'],
@@ -290,7 +290,7 @@ window.PROJECTS = [
       { h: 'The approach', p: ['One mark, one colour variable, four sweets. The pour on the lid and the drawer take the colour of the sweet, so the box names what it holds before anyone opens it.', 'The identity is bilingual, set in Devanagari and Latin.'] },
       { h: 'The details', p: ['The campaign runs on a single line, "This one stops here", which lands three different ways across three reels:'], list: ['The Test: the standard', 'The Count: the problem', 'Keep One: the box you keep for yourself'] }
     ],
-    credits: 'Concept, identity, packaging and motion by Vivek Kumar. AI was used to generate the kitchen footage (Adobe Firefly, Google Veo), the travertine plate (Google Flow) and the voice (ElevenLabs). Music: paulyudin, "Ambient" (Pixabay).',
+    credits: 'Concept, name, identity, packaging, campaign and motion by Vivek Kumar. To save time, I used AI for the supporting material: the kitchen footage (Adobe Firefly, Google Veo), the stone background (Google Flow) and the voice (ElevenLabs). Music: paulyudin, "Ambient" (Pixabay).',
     role: ['Concept and naming', 'Brand identity', 'Bilingual typography', 'Packaging design', 'Social campaign', 'Motion design'],
     process: [
       ['Name', 'CHASHNI, after the one-thread syrup test'],
@@ -330,7 +330,7 @@ window.PROJECTS = [
       { h: 'The approach', p: ['The film gives the numbers a narrator: the dinner itself. It goes from the plate to the fridge to the bin, and the type goes off with it.', '"That\'s enough" is said once as an excuse and given back at the end as a demand: ENOUGH.'] },
       { h: 'The details', list: ['Seven acts, seven moves: land, print, push, rot, reveal, still, slam', 'A printed receipt, decaying type and rolling counters', 'Timed to a measured voice on a 76 BPM grid', 'Three typefaces: Bricolage Grotesque, Instrument Serif and JetBrains Mono', 'Every move is a real keyframe, with no expressions'] }
     ],
-    credits: 'Personal concept project. Concept, script and motion by Vivek Kumar. Images are AI-generated (Google Flow) and the voices are AI-generated (ElevenLabs). Music: "Sad" by The Mountain (Pixabay). Data: UNEP Food Waste Index Report 2024 and FAO, The State of Food Security and Nutrition in the World 2026.',
+    credits: 'Personal concept project. Concept, script, art direction and animation by Vivek Kumar, made in After Effects. AI tools helped me produce the food images (Google Flow) and the voices (ElevenLabs) faster. Music: "Sad" by The Mountain (Pixabay). Data: UNEP Food Waste Index Report 2024 and FAO, The State of Food Security and Nutrition in the World 2026.',
     role: ['Concept', 'Scriptwriting', 'Art direction', 'Kinetic typography', 'Motion design'],
     process: [
       ['Insight', 'Food waste data from UNEP and FAO'],
