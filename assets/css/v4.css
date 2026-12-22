@@ -272,7 +272,7 @@ html.pt-in::before{content:attr(data-pt-l);position:fixed;z-index:95;pointer-eve
 .gc{position:absolute;left:50%;top:0;width:var(--cw);margin-left:calc(var(--cw) / -2);transform-origin:50% 0;will-change:transform}
 .gc-m{position:relative;display:block;aspect-ratio:1.28;border-radius:14px;overflow:hidden;background:var(--bg-3)}
 .gc-m img,.gc-m video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.gc-m img{transition:transform 1s var(--out)}
-.gc-m video,.fm-c video,.pj-media video{clip-path:inset(100% 0 0 0);transition:clip-path .7s var(--ease)}.gc-m video.on,.fm-c video.on.on,.pj-media video.on{clip-path:inset(0)}
+.gc-m video,.pj-media video{clip-path:inset(100% 0 0 0);transition:clip-path .7s var(--ease)}.gc-m video.on,.pj-media video.on{clip-path:inset(0)}
 .gc:hover .gc-m img{transform:scale(1.04)}
 .gc-x{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-top:18px;opacity:.45;transition:opacity .5s}
 .gc.on .gc-x,.gc:hover .gc-x,.gc:focus-visible .gc-x{opacity:1}
@@ -607,24 +607,23 @@ html.rm .about-p .w,html.rm .ab-lead .w,html.no-js .about-p .w,html.no-js .ab-le
 .hd .pg-title{font-size:var(--ht)}
 .hd-p{font:500 clamp(17px,1.4vw,22px)/1.4 var(--body);max-width:34ch;padding-bottom:.5em}
 
-/* ---- Works: the row ---- */
-.wr{height:calc(100svh + 11 * 26svh)}
-.wr-s{position:sticky;top:0;height:100svh;min-height:330px;overflow:hidden;perspective:1500px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;background:radial-gradient(60% 50% at 50% 48%,var(--lamp) 0%,transparent 80%)}
-.wr-s.drag{cursor:grabbing}.wr-s.drag .fm-c{pointer-events:none}
-.wr-h{position:relative;z-index:210;pointer-events:none}.wr-h .chips{pointer-events:auto;margin-bottom:1.1svh;max-width:100%}
-.fm-c{position:absolute;left:50%;top:0;width:var(--cw,300px);aspect-ratio:1.28;border-radius:clamp(10px,1.1vw,18px);overflow:hidden;background:var(--bg-3);will-change:transform;box-shadow:0 30px 60px -24px rgba(0,0,0,.85)}
-.fm-c img,.fm-c video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.fm-c::after{content:'';position:absolute;inset:0;background:var(--bg);opacity:var(--dim,0)}
-.wr-i{position:absolute;left:0;right:0;bottom:clamp(14px,3.6svh,36px);z-index:200;pointer-events:none;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;padding:0 var(--pad)}
-.fm-k{color:var(--acc-t);font-weight:500;font-size:16px}.fm-k span{color:var(--mute);margin-left:14px;font-variant-numeric:tabular-nums}
-.fm-t{font:600 clamp(30px,min(5.4vw,8.4svh),84px)/1.1 var(--disp);letter-spacing:-.012em;word-spacing:.06em;margin:2px 0 .1em}
-.fm-d{color:#B5B2AB;font-size:clamp(16px,1.15vw,19px);line-height:1.4;max-width:52ch;min-height:1.4em}
-.fm-a{display:flex;align-items:center;gap:8px;margin-top:clamp(10px,1.9svh,18px);pointer-events:auto}
-.fm-a .btn{white-space:nowrap}
+/* ---- Works: a title, the covers in two columns, and one soft reveal while scrolling */
+.ws{padding:calc(var(--nav) + clamp(40px,9svh,96px)) var(--pad) clamp(90px,16svh,180px)}
+.ws-h{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 40px;margin-bottom:clamp(36px,7svh,76px)}
+.ws-h h1{font:600 clamp(60px,10.5vw,190px)/.92 var(--disp);letter-spacing:-.018em;overflow:hidden;padding-bottom:.06em;margin-left:-.04em}.ws-h h1 span{display:block}
+.ws-h .chips{max-width:100%;margin-bottom:.6vw}
+.ws-l{display:grid;grid-template-columns:1fr 1fr;gap:clamp(48px,6.4vw,112px) clamp(18px,2.4vw,40px);align-items:start}
+.ws-l a{display:block;color:inherit}.ws-l a:nth-child(even){margin-top:clamp(50px,8vw,140px)}
+.ws-m{position:relative;display:block;aspect-ratio:1.297;overflow:hidden;border-radius:clamp(12px,1.1vw,20px)}
+.ws-m>span{position:absolute;inset:0}.ws-m img,.ws-m video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ws-m img{transition:transform 1.2s cubic-bezier(.16,1,.3,1)}.ws-m video{clip-path:inset(100% 0 0 0);transition:clip-path .7s var(--ease)}.ws-m video.on{clip-path:inset(0)}
+.ws-t{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding-top:18px}
+.ws-t h2{font:600 clamp(24px,2vw,36px)/1.1 var(--disp);letter-spacing:-.008em}.ws-t span{color:var(--mute);white-space:nowrap}
+@media (hover:hover){.ws-l a:hover img{transform:scale(1.03)}}
+@media (max-width:820px){.ws-h{flex-direction:column;align-items:flex-start}.ws-h h1{font-size:clamp(64px,20vw,150px)}}
+@media (max-width:620px){.ws-l{grid-template-columns:minmax(0,1fr);gap:44px}.ws-l a:nth-child(even){margin-top:0}.ws-t{padding-top:13px}}
 .c-btn{display:inline-flex;align-items:center;gap:8px;height:54px;padding:0 22px;border-radius:99px;font:500 15px/1 var(--body);background:rgba(10,10,11,.72);box-shadow:inset 0 0 0 1px var(--line-2);transition:background .4s,color .4s}.c-btn i{font-style:normal}
-.fm-n{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:18px;background:rgba(10,10,11,.72);box-shadow:inset 0 0 0 1px var(--line-2);transition:background .4s,color .4s}
-.c-btn:hover{background:var(--fg);color:var(--bg)}.fm-n:hover{background:var(--acc);color:var(--on)}
-.wr.plain,.wr.plain .wr-s{height:auto}.wr.plain .fm-c{position:relative;left:0;display:block;margin:20px auto;width:min(90%,700px)}
+.c-btn:hover{background:var(--fg);color:var(--bg)}
 
 /* ---- Services: the strip of slices ---- */
 .sv{--ht:clamp(46px,min(8vw,11.2svh),150px);min-height:100svh;display:flex;flex-direction:column;overflow:clip}
@@ -732,7 +731,6 @@ body[data-page="project"] .top{background:rgba(10,10,11,.74)}
 }
 @media (max-width:900px) and (min-height:521px),(max-aspect-ratio:1/1){
   .hd{flex-direction:column;align-items:flex-start}.hd .pg-title{font-size:clamp(46px,min(17vw,10svh),130px)}.hd-p{padding-bottom:0;max-width:40ch}
-  .wr-h .chips{margin-bottom:0}.fm-d{min-height:2.8em;max-width:34ch}.fm-t{font-size:clamp(32px,9vw,64px)}
   /* one set of gaps for every project: --g1 name to picture, --g2 picture to text, --g3 text to buttons. The stage always fills the screen and
      the buttons stand at its foot, so a one-line name and a two-line name leave the same room around everything. */
   .ph{--ts:min(calc((var(--aw) - 16px) / var(--em)),14svh);--g1:clamp(16px,2.4svh,30px);--g2:clamp(22px,3.2svh,40px);--g3:clamp(22px,3.2svh,40px);display:flex;flex-direction:column;align-items:flex-start;min-height:100svh;padding-top:calc(var(--nav) + clamp(22px,3.4svh,40px));padding-bottom:clamp(26px,3.6svh,44px)}
@@ -745,19 +743,19 @@ body[data-page="project"] .top{background:rgba(10,10,11,.74)}
 }
 @media (max-width:600px){
   :root{--nav:60px}
-  .fm-a{gap:6px}.fm-a .btn{height:50px;padding:0 7px 0 18px;gap:10px}.fm-n{width:48px;height:48px}.c-btn{width:50px;height:50px;padding:0;justify-content:center}.c-btn span{display:none}.c-btn i{font-size:17px}
-  .wr-h .chips{overflow-x:auto;scrollbar-width:none}.wr-h .chips::-webkit-scrollbar{display:none}.chip{flex:none;padding:0 14px}
+  .c-btn{width:50px;height:50px;padding:0;justify-content:center}.c-btn span{display:none}.c-btn i{font-size:17px}
+  .chips{overflow-x:auto;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none;padding:0 14px}
   .ph .pj-media{border-radius:12px}
   .pc.form{grid-template-columns:minmax(0,1fr);rotate:-1deg;border-width:9px;padding:20px 18px}.pc-a{order:-1;padding:0;gap:14px}.pc-s{min-height:104px;flex:none}.pc-t{width:80px}.pc-m{order:0;border:0;padding:22px 0 0}.pc textarea{min-height:200px}.pc .err{order:1}.pc .ok{order:2}.pc-f{order:3}
 }
 /* small upright phones: the picture keeps its room, the extras step back */
-@media (max-width:600px) and (max-height:760px){.hd-p{display:none}.sv .hd-p{display:block}.fm-d{min-height:1.4em}}
+@media (max-width:600px) and (max-height:760px){.hd-p{display:none}.sv .hd-p{display:block}}
 /* short screens: phones turned sideways */
 @media (max-height:520px) and (min-width:560px){
   :root{--nav:52px;--ht:34px}
   .hd{flex-direction:row;align-items:center;padding-top:calc(var(--nav) + 8px)}.hd .pg-title{font-size:34px}.hd-p{font-size:15px;padding:0}
-  .wr-h .chips{margin:0}.chip{height:32px;line-height:32px}
-  .wr-i{bottom:10px;grid-template-columns:minmax(0,1fr) auto;text-align:left;justify-items:start;align-items:center;column-gap:24px}.fm-k,.fm-t{grid-column:1}.fm-d{display:none}.fm-a{grid-column:2;grid-row:1/3;margin:0}.fm-t{font-size:28px;margin:0}.fm-a .btn,.fm-n,.c-btn{height:44px}.fm-n{width:44px}
+  .chip{height:32px;line-height:32px}
+  .c-btn{height:44px}
   .me .cta-row{margin-top:14px}.me-l{font-size:16px;margin-top:8px}.me .pg-title{font-size:clamp(40px,17svh,80px)}
   .ph{min-height:300px}.ph-k{font-size:15px}.ph-l{font-size:16px}.ph .btn{height:44px}.ph-b .btn.ghost{display:none}
 }
@@ -779,7 +777,11 @@ html.rm .sv-k,html.rm .sv-s,html.rm .wd-p,html.rm .wd-d>div{transition:none}
 @media (max-height:520px) and (min-width:560px){.mode{width:38px;height:38px}.menu-btn{height:40px;padding:0 4px 0 16px}}
 html.menu-open .mode{visibility:hidden}
 .sky{display:block;position:fixed;left:0;top:0;z-index:-1;width:100%;height:100vh;height:100lvh;pointer-events:none;animation:sky-in .7s ease-out}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.55s}
+@property --dn-r{syntax:'<length>';inherits:true;initial-value:0px}
+.dn-on::view-transition{pointer-events:none}.dn-on::view-transition-image-pair(root){isolation:auto}
+.dn-on::view-transition-old(root),.dn-on::view-transition-new(root){animation:none;mix-blend-mode:normal}
+.dn-on::view-transition-new(root){-webkit-mask-image:radial-gradient(circle at var(--dn-x) var(--dn-y),#000 calc(var(--dn-r) - 34vmax),transparent var(--dn-r));mask-image:radial-gradient(circle at var(--dn-x) var(--dn-y),#000 calc(var(--dn-r) - 34vmax),transparent var(--dn-r))}
+.dn-on *{view-transition-name:none!important}.dn-on *,.dn-on *::before,.dn-on *::after{transition:none!important}.dn-on .cursor{visibility:hidden}
 
 .light{color-scheme:light;
   --bg:#FFFFFF; --bg-2:rgba(255,255,255,.72); --bg-3:#EFEFEF;
@@ -792,8 +794,8 @@ html.menu-open .mode{visibility:hidden}
 /* bars and small controls: frosted paper in place of smoked glass */
 .light .top,.light body[data-page="project"] .top{background:var(--glass);border-color:rgba(20,17,15,.1)}
 .light.menu-open .top,.light.menu-open body[data-page="project"] .top{background:none;border-color:transparent}
-.light :is(.chips,.c-btn,.fm-n,.h-reel,.gal-nav button,.btn-dl,.mode){background:var(--glass)}
-.light :is(.c-btn,.h-reel,.mode):hover{background:var(--fg)}.light :is(.fm-n,.gal-nav button,.btn-dl):hover{background:var(--acc)}
+.light :is(.chips,.c-btn,.h-reel,.gal-nav button,.btn-dl,.mode){background:var(--glass)}
+.light :is(.c-btn,.h-reel,.mode):hover{background:var(--fg)}.light :is(.gal-nav button,.btn-dl):hover{background:var(--acc)}
 :where(.light) .btn:hover,:where(.light) .btn.ghost:hover{color:var(--on)}:where(.light) .btn.ghost .arr{background:rgba(20,17,15,.1)}
 .light .chip[aria-pressed="true"] sup{color:#FFB59E}
 .light .h-reel i::after{border-left-color:var(--on)}
@@ -804,11 +806,11 @@ html.menu-open .mode{visibility:hidden}
 
 .light .mq-row span:nth-of-type(even){-webkit-text-stroke-color:#77756F}
 .light .f-name{color:rgba(10,10,11,.1)}
-.light .fm-d{color:var(--mute)}.light .pr-n{color:rgba(20,17,15,.24)}.light .pr.lit .pr-n{color:var(--fg)}
+.light .pr-n{color:rgba(20,17,15,.24)}.light .pr.lit .pr-n{color:var(--fg)}
 .light .list:hover .row a{color:rgba(20,17,15,.4)}.light .list .row a:hover{color:var(--fg)}
 /* side cards step back by getting darker, as in dark mode; a pale film would wash the covers out */
-.light .fm-c::after{background:#0A0A0B;opacity:calc(var(--dim,0) * .55)}.light .gc-x{opacity:.75}.light .gc.on .gc-x,.light .gc:hover .gc-x{opacity:1}
-.light .fm-c{box-shadow:0 30px 50px -26px rgba(20,17,15,.5)}
+.light .gc-x{opacity:.75}.light .gc.on .gc-x,.light .gc:hover .gc-x{opacity:1}
+
 .light .film .f-cap{color:#EDEBE6}.light .big-text .w{opacity:.26}.light .big-text em .w{opacity:.45}
 .light .pc.form{box-shadow:0 40px 70px -38px rgba(20,17,15,.6)}.light .cv-sheet{box-shadow:0 30px 50px -28px rgba(20,17,15,.5)}
 .light .sv-k{box-shadow:0 0 0 1px rgba(20,17,15,.1),0 26px 40px -26px rgba(20,17,15,.5)}

@@ -3,7 +3,7 @@
    Each page builds its DOM first, then boot() wires the shared motion.
    ===================================================================== */
 import { RM, FINE, A, $, $$, cover, asset, projects, projectUrl, pad, esc, CATS, CONTACT, chrome, boot, film, share, stage } from './core.js';
-import { row, gooey } from './works-row.js';
+import { gooey } from './works-row.js';
 
 const page = document.body.dataset.page, P = projects();
 const ANIM = () => !RM && window.gsap;
@@ -18,42 +18,52 @@ if (after) after(ctx);
 /* =====================================================================
    WORKS
    ===================================================================== */
+/* A title, the filters and the covers in two columns. Each cover opens softly once as it scrolls into view; nothing is pinned. */
 function buildWorks() {
-  const box = $('#wr'), stage = $('.wr-s'), info = $('.wr-i'), chips = $('#chips');
+  const list = $('.ws-l'), chips = $('#chips'), move = ANIM();
   const count = c => c === 'all' ? P.length : P.filter(p => p.cats.includes(c)).length;
   chips.innerHTML = [['all', 'All'], ...Object.entries(CATS)].map(([k, t]) => `<button type="button" class="chip" data-c="${k}" aria-pressed="${k === 'all'}">${t}<sup>${count(k)}</sup></button>`).join('');
-  $('.wr-h').insertAdjacentHTML('afterend', P.map(p => `<a class="fm-c" href="${projectUrl(p.id)}" draggable="false" aria-label="${esc(p.title)}, ${esc(p.kind)}"><img src="${cover(p.id)}" alt="" draggable="false" width="${p.w}" height="${p.h}">${p.loop ? `<video src="${asset(p.loop)}" muted playsinline preload="none"></video>` : ''}</a>`).join(''));
+  const card = (p, n) => `<a href="${projectUrl(p.id)}" data-cursor="View"><span class="ws-m"><span><img src="${cover(p.id)}" alt="" width="${p.w}" height="${p.h}" loading="${n < 4 ? 'eager' : 'lazy'}">${p.loop ? `<video src="${asset(p.loop)}" muted loop playsinline preload="none"></video>` : ''}</span></span><span class="ws-t"><h2>${esc(p.title)}</h2><span>${esc(p.kind)}</span></span></a>`;
 
-  return () => {
-    const still = RM, fk = $('.fm-k', info), ft = $('.fm-t', info), fd = $('.fm-d', info), fl = $('.btn', info), fs = $('[data-share]', info);
-    if (!window.gsap) { box.classList.add('plain'); info.hidden = true; return; }
-    let shown = null;
-    const tell = (i, k, n) => {
-      const p = P[i], kind = `${p.kind} · ${p.year}<span>${k} / ${n}</span>`;
-      if (shown === i) { fk.innerHTML = kind; return; }
-      const firstTime = shown === null; shown = i;
-      const put = () => { const q = P[shown]; if (q === p) fk.innerHTML = kind; ft.textContent = q.title; fd.textContent = q.summary; fl.href = projectUrl(q.id); fl.setAttribute('aria-label', 'View project: ' + q.title); fs.setAttribute('aria-label', 'Share ' + q.title); };
-      gsap.killTweensOf([fk, ft, fd]);
-      if (still || firstTime) { put(); return; }
-      gsap.timeline().to([fk, ft, fd], { autoAlpha: 0, y: -12, duration: .15, ease: 'power2.in', stagger: .015 }).add(put).fromTo([fk, ft, fd], { y: 28, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .55, ease: 'power3.out', stagger: .04 });
-    };
-    const r = row(box, { still, onFront: tell });
-    fs.addEventListener('click', () => share(P[shown], fs));
-    $$('[data-n]', info).forEach(b => b.addEventListener('click', () => r.next(+b.dataset.n)));
+  /* the picture opens from its lower edge upwards while it settles from slightly larger to its real size */
+  const open = a => { gsap.timeline({ defaults: { ease: 'expo.out' } })
+    .to($('.ws-m', a), { clipPath: 'inset(0% 0% 0% 0% round 0px)', y: 0, duration: 1.5, clearProps: 'clipPath,transform,willChange' }, 0)
+    .to($('.ws-m>span', a), { scale: 1, duration: 1.8, clearProps: 'transform,willChange' }, 0)
+    .to($('.ws-t', a), { y: 0, autoAlpha: 1, duration: 1.1, clearProps: 'transform,opacity,visibility' }, .25); };
+  const eye = move && new IntersectionObserver(es => es.filter(e => e.isIntersecting).forEach((e, n) => { eye.unobserve(e.target); const im = $('img', e.target); im.loading = 'eager';
+    Promise.race([im.decode().catch(() => {}), new Promise(r => setTimeout(r, 1200))]).then(() => gsap.delayedCall(n * .12, open, [e.target])); }), { rootMargin: '0px 0px -8% 0px' });
+  /* films: under the mouse on a laptop, in the middle of the screen on a phone */
+  const mid = FINE || RM ? null : new IntersectionObserver(es => es.forEach(e => film($('video', e.target), e.isIntersecting)), { rootMargin: '-40% 0px -40% 0px' });
+  const fill = c => {
+    if (eye) eye.disconnect(); mid?.disconnect();
+    list.innerHTML = P.filter(p => c === 'all' || p.cats.includes(c)).map(card).join('');
+    $$('a', list).forEach(a => { const v = $('video', a);
+      if (v) { if (FINE) { a.addEventListener('pointerenter', () => film(v, true)); a.addEventListener('pointerleave', () => film(v, false)); } else mid?.observe(a); }
+      if (move) { gsap.set($('.ws-m', a), { clipPath: 'inset(100% 0% 0% 0% round 0px)', y: 60, willChange: 'transform,clip-path' }); gsap.set($('.ws-m>span', a), { scale: 1.18, willChange: 'transform' }); gsap.set($('.ws-t', a), { y: 24, autoAlpha: 0 }); } });
+    window.ScrollTrigger?.refresh();
+  };
+  const watch = () => eye && $$('a', list).forEach(a => eye.observe(a));
+  const q = new URLSearchParams(location.search).get('cat'), first = Object.keys(CATS).includes(q) ? q : 'all';
+  fill(first);
 
-    const goo = gooey(chips, { still });
-    const apply = (c, animate) => {
+  return ctx => {
+    const goo = window.gsap ? gooey(chips, { still: RM }) : () => {};
+    const mark = (c, anim) => {
       $$('.chip', chips).forEach(b => b.setAttribute('aria-pressed', b.dataset.c === c));
-      const on = $(`.chip[data-c="${c}"]`, chips); goo(on, animate);
-      if (chips.scrollWidth > chips.clientWidth) chips.scrollTo({ left: on.offsetLeft - (chips.clientWidth - on.offsetWidth) / 2, behavior: animate && !still ? 'smooth' : 'auto' });
-      r.show(P.map((p, i) => c === 'all' || p.cats.includes(c) ? i : -1).filter(i => i > -1));
-      const u = new URL(location); c === 'all' ? u.searchParams.delete('cat') : u.searchParams.set('cat', c); history.replaceState(null, '', u);
+      const on = $(`.chip[data-c="${c}"]`, chips); goo(on, anim);
+      if (chips.scrollWidth > chips.clientWidth) chips.scrollTo({ left: on.offsetLeft - (chips.clientWidth - on.offsetWidth) / 2, behavior: anim && !RM ? 'smooth' : 'auto' });
     };
-    chips.addEventListener('click', e => { const b = e.target.closest('.chip'); if (b && b.getAttribute('aria-pressed') !== 'true') apply(b.dataset.c, true); });
-    const q = new URLSearchParams(location.search).get('cat'); apply(q && CATS[q] ? q : 'all', false);
-    if (still) return;
-    gsap.set([chips, info], { autoAlpha: 0 });
-    ctx.arrived.then(() => gsap.timeline().from('.fm-c > *', { yPercent: 60, autoAlpha: 0, duration: 1.1, ease: 'out', stagger: .03 }, .1).to([chips, info], { autoAlpha: 1, duration: .8, stagger: .12 }, .4));
+    chips.addEventListener('click', e => {
+      const b = e.target.closest('.chip'); if (!b || b.getAttribute('aria-pressed') === 'true') return;
+      const c = b.dataset.c, u = new URL(location); mark(c, true);
+      c === 'all' ? u.searchParams.delete('cat') : u.searchParams.set('cat', c); history.replaceState(null, '', u);
+      if (!move) return fill(c);
+      gsap.to(list, { autoAlpha: 0, duration: .25, ease: 'power1.out', overwrite: true, onComplete: () => { fill(c); gsap.set(list, { autoAlpha: 1 }); watch(); } });
+    });
+    mark(first, false);
+    if (!move) return;
+    gsap.set('.ws-h h1 span', { yPercent: 105 }); gsap.set(chips, { autoAlpha: 0 });
+    ctx.arrived.then(() => { gsap.to('.ws-h h1 span', { yPercent: 0, duration: 1.2, ease: 'expo.out' }); gsap.to(chips, { autoAlpha: 1, duration: .8, delay: .3 }); gsap.delayedCall(.25, watch); });
   };
 }
 

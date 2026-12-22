@@ -42,7 +42,7 @@ const PAGES = {
     ['.statement', 0, 0, .62, .36, -.5, 1.12, 0, [.02, .97, .18]],
     ['.gal-sec', 0, .92, .13, .41, 2.5, 1.1, 0, [.96, .1, .26]],
     ['.wd', 3, .96, .7, .37, .3, 1.12, 1.95, [.94, .93, .25]], END],
-  works: [['.wr', 2, .03, .4, .31, .4, 1.06, 0, [0, .4, .21]], ['.wr', 0, .96, .78, .41, .8, .9, 0, [1, .78, .24]], END],
+  works: [['.ws', 0, .97, .05, .4, .8, .9, 0, [1, .03, .22]], ['.ws', 2, .02, .36, .34, .4, 1.06, 0, [0, .36, .2]], ['.ws', 3, .98, .66, .36, .3, 1.1, 1.95, [1, .68, .22]], END],
   services: [['.pr-pin', 0, .93, .05, .36, .7, .9, 0, [.95, .06, .2]], ['#faq', 1, .05, -.1, .32, 0, .9, UP, [.88, -.1, .17]], END],
   about: [['.ab-split', 0, 0, .72, .36, -.5, 1.1, 0, [1, .1, .18]], ['.cv-sec', 0, .97, .92, .41, .9, .9, 0, [.95, .5, .22]], END],
   contact: [['.ct-grid', 0, .97, .1, .41, .8, .9, 0, [.95, .5, .24]], END],
@@ -105,11 +105,25 @@ const apply = light => {
   dispatchEvent(new CustomEvent('vk-mode', { detail: light }));
 };
 
+/* Soft light: the new mode spreads from the switch with a wide soft edge (styles in v4.css, .dn-on).
+   Everything else on the page rests meanwhile, so the movement stays smooth. */
+let turning = false;
+function turn(light) {
+  if (turning || !document.startViewTransition || root.classList.contains('rm')) { apply(light); return; }
+  turning = true;
+  const b = document.querySelector('.mode').getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
+  const far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + Math.max(innerWidth, innerHeight) * .36;
+  root.style.setProperty('--dn-x', x + 'px'); root.style.setProperty('--dn-y', y + 'px'); root.classList.add('dn-on');
+  let run; const vt = document.startViewTransition(() => { apply(light); window.gsap?.ticker.sleep(); });
+  vt.ready.then(() => { run = root.animate([{ '--dn-r': '0px' }, { '--dn-r': far + 'px' }], { duration: 1150, easing: 'cubic-bezier(.45,.05,.25,1)', fill: 'both', pseudoElement: '::view-transition-new(root)' }); }).catch(() => {});
+  vt.finished.finally(() => { run?.cancel(); root.classList.remove('dn-on'); turning = false; window.gsap?.ticker.wake(); }).catch(() => {});
+}
+
 /* the button in the top bar (markup in core.js); the choice is kept for the next visit. Dark stays the default. */
 export function mode() {
   apply(isLight());
   document.querySelector('.mode')?.addEventListener('click', () => {
     const light = !isLight(); try { localStorage.setItem(KEY, light ? 'light' : 'dark'); } catch {}
-    if (document.startViewTransition && !root.classList.contains('rm')) document.startViewTransition(() => apply(light)); else apply(light);
+    turn(light);
   });
 }
