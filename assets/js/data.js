@@ -79,7 +79,7 @@ window.PROJECTS = [
     loop: 'assets/video/loop/fikr.mp4'
   },
   {
-    id: 'volt-47', title: 'VOLT 47', kind: 'Brand identity', cats: ['brand', 'motion'], color: 'ink', featured: true,
+    id: 'volt-47', title: 'VOLT 47', kind: 'Brand identity', cats: ['brand', 'graphic', 'motion'], color: 'ink', featured: true,
     summary: 'A 24/7 gym brand where the lights never go off.',
     seo: 'VOLT 47 is a self-initiated brand identity and logo animation for a 24-hour gym in a dense city, across logo, print, signage, social and motion.',
     about: 'VOLT 47 is a self-initiated brand identity and logo animation for a 24-hour gym in a dense city: the kind of place that fills at 6am, empties at noon and fills again long after midnight.',
@@ -505,6 +505,10 @@ window.PROJECTS = [
     video: { label: 'animation', host: 'youtube', items: [['AX3CeYFNuXg', 1920, 1080, 'Achilles parallax animation']] }
   }
 ];
+
+/* The order on Works, Home and the "Next project" links: change it here. A project missing from this list goes last. */
+window.PROJECT_ORDER = ['volt-47', 'fikr', 'chashni', 'octave', 'truepost', 'bijli-bazaar', 'shady', 'enough', 'draft-room', 'shopup', 'achilles', 'bewakoof'];
+window.PROJECTS.sort((a, b) => [a, b].map(p => (window.PROJECT_ORDER.indexOf(p.id) + 1) || 99).reduce((x, y) => x - y));
 
 /* Contact links, used by the nav, footer, contact band and Contact page */
 window.CONTACT = {

@@ -8,7 +8,8 @@ import { flux } from './flux.js';
 import { pressure } from './pressure.js';
 import { gallery } from './gallery.js';
 
-const P = projects(), STILL = RM || !window.gsap;
+/* Same order as Works, but the gallery is a loop: The Draft Room goes last, so a brand project (not a second UI/UX one) sits left of the first card. */
+const LAST = 'draft-room', all = projects(), P = [...all.filter(p => p.id !== LAST), ...all.filter(p => p.id === LAST)], STILL = RM || !window.gsap;
 chrome('home');
 $('#rg-n').textContent = P.length;
 $('#gg').innerHTML = P.map(p => `<a class="gc" href="${projectUrl(p.id)}" draggable="false"><span class="gc-m"><img src="${cover(p.id)}" alt="" width="${p.w}" height="${p.h}" draggable="false" loading="lazy">${p.loop ? `<video src="${asset(p.loop)}" muted loop playsinline preload="none"></video>` : ''}</span><span class="gc-x"><b>${esc(p.title)}</b><span>${esc(p.kind)}</span></span></a>`).join('');
