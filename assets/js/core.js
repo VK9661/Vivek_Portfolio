@@ -4,6 +4,7 @@
    reveals, page transitions
    ===================================================================== */
 import { mode } from './sky.js';
+import { ember } from './ember.js';
 export const RM = document.documentElement.classList.contains('rm');
 export const FINE = matchMedia('(hover:hover) and (pointer:fine)').matches;
 export const S = '';
@@ -54,23 +55,18 @@ export function chrome(page) {
 
   const foot = $('[data-foot]');
   if (foot) foot.outerHTML = `
-  <section class="contact" id="contact-block"${page === 'contact' ? '' : ' aria-labelledby="ct"'}>
-    ${page === 'contact' ? '' : `
-    <div class="marq" aria-hidden="true"><div class="mq-row"><span>Let's work together</span><i></i><span>Let's work together</span><i></i><span>Let's work together</span><i></i><span>Let's work together</span><i></i></div></div>
-    <h2 id="ct" class="sr">Contact</h2>
-    <div class="ct-main">
-      <p class="mono label">Write to me</p>
-      <a class="mail" href="mailto:${C.email}" data-cursor="Write"><span class="mail-t">${C.email}</span><span class="mail-arr" aria-hidden="true">→</span></a>
-    </div>`}
-    <footer class="foot"${page === 'contact' ? ' role="contentinfo"' : ''}>
-      <div class="f-cols">
-        <div><p class="mono label">Elsewhere</p><a class="ul" href="${C.behance}" target="_blank" rel="noopener">Behance</a><a class="ul" href="${C.book}" target="_blank" rel="noopener">Portfolio book</a><a class="ul" href="${C.linkedin}" target="_blank" rel="noopener">LinkedIn</a><a class="ul" href="${C.instagram}" target="_blank" rel="noopener">Instagram</a></div>
-        <div><p class="mono label">Pages</p>${[['Home', 'index.html'], ...NAV.map(n => [n[1], n[2]])].map(([t, h]) => `<a class="ul" href="${h}">${t}</a>`).join('')}</div>
-        <div class="f-r"><p class="mono">© ${YEAR} Vivek Kumar</p><p class="mono">Graphic · UI/UX · Motion · Video</p><a class="ul mono note to-top" href="#top">Back to top ↑</a></div>
-      </div>
-      <p class="f-name" aria-hidden="true">Vivek Kumar</p>
+  <section class="contact" id="contact-block" aria-labelledby="ct">
+    <canvas class="ft-g" aria-hidden="true"></canvas>
+    <footer class="foot" role="contentinfo">
+      <div class="ft-r"><p class="ft-s">${[['Behance', C.behance], ['Portfolio book', C.book], ['LinkedIn', C.linkedin], ['Instagram', C.instagram]].map(([t, h]) => `<a class="ul" href="${h}" target="_blank" rel="noopener">${t}</a>`).join('')}</p><a class="ul ft-m" href="mailto:${C.email}">${C.email}</a></div>
+      <div class="ft-r"><p class="ft-w"><b>Vivek Kumar</b><span>Graphic, UI/UX and motion designer</span></p>
+        <nav class="ft-n" aria-label="Footer">${[['home', 'Home', 'index.html'], ...NAV].map(([k, t, h]) => `<a href="${h}"${k === page ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
+        <div class="ft-e"><p>Open to full-time roles and freelance projects</p><p>© ${YEAR}</p><a class="ul to-top" href="#top">Back to top ↑</a></div></div>
+      <h2 id="ct" class="ft-h"><a href="${page === 'contact' ? 'mailto:' + C.email : 'contact.html'}" data-cursor="Write"><span class="l"><span>Let’s</span></span> <span class="l"><span>talk</span></span></a></h2>
     </footer>
   </section>`;
+
+  ember($('.ft-g'), { still: RM });
 
   /* Staggered Menu, after React Bits (https://reactbits.dev/components/staggered-menu): two colour layers,
      then the panel slide in from the right and the page names roll up one by one */
@@ -158,7 +154,7 @@ export function boot() {
     glass(cur);
     const ring = $('.c-ring', cur), tp = $('textPath', ring);
     const WORDS = { View: 'View project', Next: 'Next project', Write: 'Write to me' };
-    const BIG = 'h1,h2,.big-text,.about-p,.ab-lead,.mq-row,.tl-row,.f-name';
+    const BIG = 'h1,h2,.big-text,.about-p,.ab-lead,.tl-row';
     const ringText = w => { w = (WORDS[w] || w).toUpperCase() + ' · '; return w.repeat(Math.max(1, Math.round(42 / w.length))); };
     const s = { x: innerWidth / 2, y: innerHeight / 2, vx: 0, vy: 0, d: 44, ro: 0, a: 0 };
     let mx = s.x, my = s.y, td = 44, tro = 0, down = false, shown = false;
@@ -245,14 +241,8 @@ export function boot() {
   });
 
   /* contact block + footer */
-  const row = $('.mq-row');
-  if (row) {
-    // moves at a set speed (8.66% of the screen width per second), so a wider font doesn't speed it up
-    const loop = gsap.fromTo(row, { xPercent: 0 }, { xPercent: -50, duration: row.scrollWidth / 2 / (innerWidth * .0866), ease: 'none', repeat: -1 });
-    ScrollTrigger.create({ start: 0, end: 'max', onUpdate: s => { const v = Math.abs(s.getVelocity()); gsap.to(loop, { timeScale: (1 + Math.min(v / 300, 5)) * s.direction, duration: .2, overwrite: true }); gsap.to(loop, { timeScale: s.direction, duration: 1.4, delay: .25 }); } });
-    gsap.from('.mail', { y: 60, autoAlpha: 0, duration: 1.2, ease: 'out', scrollTrigger: { trigger: '.ct-main', start: 'top 85%' } });
-  }
-  if ($('.f-name')) gsap.from('.f-name', { yPercent: 40, autoAlpha: 0, duration: 1.4, ease: 'out', scrollTrigger: { trigger: '.foot', start: 'top 90%' } });
+  /* the closing line rises once, word by word */
+  if ($('.ft-h')) gsap.from('.ft-h .l > span', { yPercent: 112, duration: 1.4, ease: 'out', stagger: .1, scrollTrigger: { trigger: '.foot', start: 'top 45%' } });
 
   /* page transitions: a cover slides up over this page and slides on to open the next one (see .pt in v4.css).
      The picture inside drifts the other way, so it seems to stay still while the cover passes over it. */
@@ -267,8 +257,35 @@ export function boot() {
   const got = new Set();
   document.addEventListener('pointerover', e => { const a = e.target.closest('a[href]'), id = a && idOf(a.getAttribute('href')); if (id && !got.has(id)) { got.add(id); new Image().src = cover(id); } }, { passive: true });
   let arrive = Promise.resolve();
-  const from = sessionStorage.getItem('vk-pt');
-  if (from) {
+  const from = sessionStorage.getItem('vk-pt'), carried = !!from && !!from.split('|')[2];
+
+  /* travel: a project opened from its own picture. The picture moves from the card to its place in the project page while the
+     project's colour fills the screen; the next page paints both in the same place (pt-m in v4.css), so it reads as one move. */
+  const seat = id => {   // where the picture will stand: measured on an unseen copy of the project hero, so v4.css stays the only source
+    const p = projects().find(x => x.id === id), st = stage(id), b = document.createElement('div');
+    b.style.cssText = 'position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;width:' + document.documentElement.clientWidth + 'px';
+    b.innerHTML = `<div class="ph${st.em > 6.5 ? ' long' : ''}" style="--em:${st.em};--ew:${st.ew};--ar:${(p.w / p.h).toFixed(3)}"><div class="pj-title pg-title">${p.title.split(' ').map(w => `<span class="ln"><span>${esc(w)}</span></span>`).join(' ')}</div><div class="pj-media"></div></div>`;
+    document.body.append(b); const m = $('.pj-media', b), r = m.getBoundingClientRect(), o = [r.left, r.top, r.width, r.height, parseFloat(getComputedStyle(m).borderTopLeftRadius)]; b.remove(); return o.map(v => Math.round(v * 100) / 100);
+  };
+  const pictureOf = a => {   // the card's picture, if it is really there to be seen
+    const m = $('.ws-m, .gc-m', a) || (FINE && a.matches('.next:hover') ? $('.next-img', a) : null), im = m && $('img', m); if (!im || !im.complete || !im.naturalWidth) return null;
+    const r = m.getBoundingClientRect(); return r.width && r.bottom > 60 && r.top < innerHeight - 60 && r.right > 40 && r.left < innerWidth - 40 ? m : null;
+  };
+  const travel = (m, id, done) => {
+    const [x, y, w, h, rad] = seat(id), r = m.getBoundingClientRect(), cw = m.offsetWidth, ch = m.offsetHeight;
+    let t = new DOMMatrix(); for (let e = m; e && e !== document.body; e = e.parentElement) { const c = getComputedStyle(e).transform; if (c !== 'none') t = new DOMMatrix(c).multiply(t); }
+    const turn = Math.atan2(t.b, t.a) * 57.2958, k = Math.hypot(t.a, t.b), s = Math.max(cw / w, ch / h) * k, cx = (w - cw * k / s) / 2, cy = (h - ch * k / s) / 2, r0 = parseFloat(getComputedStyle(m).borderTopLeftRadius) || 0;
+    const o = document.createElement('div'); o.className = 'pt-x'; o.setAttribute('aria-hidden', 'true'); o.style.setProperty('--pt-c', stage(id).t);
+    o.innerHTML = `<i></i><div style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><img src="${cover(id)}" alt=""></div>`; document.body.append(o);
+    const go = () => { m.style.opacity = 0; o._m = m; gsap.timeline({ onComplete: () => done([x, y, w, h, rad].join(',')) })
+      .to($('i', o), { opacity: 1, duration: .5, ease: 'power2.inOut' }, 0)
+      .fromTo($('div', o), { x: r.left + r.width / 2 - x - w / 2, y: r.top + r.height / 2 - y - h / 2, rotation: turn, scale: s, clipPath: `inset(${cy}px ${cx}px round ${r0 * k / s}px)` }, { x: 0, y: 0, rotation: 0, scale: 1, clipPath: `inset(0px 0px round ${rad}px)`, duration: .85, ease: 'power3.inOut' }, 0); };
+    $('img', o).decode().catch(() => {}).then(go);
+  };
+  if (carried) {
+    sessionStorage.removeItem('vk-pt'); gsap.set(pt, { autoAlpha: 0 }); const im = $('.pj-media img');
+    arrive = Promise.race([im ? im.decode().catch(() => {}) : 0, new Promise(r => setTimeout(r, 1500))]).then(() => { unveil(); gsap.from('.top', { autoAlpha: 0, duration: .5 }); });
+  } else if (from) {
     sessionStorage.removeItem('vk-pt'); dress(...from.split('|'));
     gsap.set(pt, { autoAlpha: 1 }); gsap.set(pS, { autoAlpha: 0 }); gsap.set([pA, pB, pI], { yPercent: 0 }); unveil();
     arrive = new Promise(r => gsap.timeline({ delay: .12, onComplete: () => gsap.set(pt, { autoAlpha: 0 }) })
@@ -283,6 +300,8 @@ export function boot() {
     e.preventDefault(); if (leaving) return; leaving = true;
     const k = keyOf(h), id = idOf(h); dress(k, id); const pr = pt.classList.contains('p');
     sessionStorage.setItem('vk-pt', k + (pr ? '|' + id : '')); sessionStorage.setItem('vk-pt-l', ptT.textContent); sessionStorage.setItem('vk-pt-c', pr ? stage(id).t : '');
+    const pic = pr && pictureOf(a);
+    if (pic) { travel(pic, id, at => { sessionStorage.setItem('vk-pt', k + '|' + id + '|' + at); location.href = h; }); return; }
     if (document.documentElement.classList.contains('menu-open')) $('.menu-btn')?.click();
     gsap.killTweensOf([pS, pA, pB, pI]); gsap.set(pt, { autoAlpha: 1 });
     gsap.timeline({ onComplete: () => { location.href = h; } })
@@ -291,7 +310,7 @@ export function boot() {
       .fromTo(pB, { yPercent: 100 }, { yPercent: 0, duration: .8, ease: 'ease' }, .1).fromTo(pI, { yPercent: -55 }, { yPercent: 0, duration: .8, ease: 'ease' }, .1)
       .to({}, { duration: pr ? .12 : .2 });
   });
-  addEventListener('pageshow', ev => { if (ev.persisted) { leaving = false; gsap.set(pt, { autoAlpha: 0 }); } });
+  addEventListener('pageshow', ev => { if (ev.persisted) { leaving = false; gsap.set(pt, { autoAlpha: 0 }); $$('.pt-x').forEach(o => { if (o._m) o._m.style.opacity = ''; o.remove(); }); } });
 
   /* page intro: title lines and [data-in] items rise once the cover lifts */
   const intro = () => {
@@ -329,7 +348,7 @@ export function boot() {
 
   document.fonts.ready.then(() => ScrollTrigger.refresh());
   addEventListener('load', () => ScrollTrigger.refresh());
-  return { mouse, lenis, arrived: arrive };
+  return { mouse, lenis, arrived: arrive, carried };
 }
 
 /* video helpers: films play on hover (desktop) or while in view (touch) */

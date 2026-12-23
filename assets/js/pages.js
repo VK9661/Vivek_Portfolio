@@ -187,11 +187,13 @@ function buildProject() {
     const cv = $('.pj-media');
     if ($('video', cv)) ScrollTrigger.create({ trigger: cv, start: 'top bottom', end: 'bottom top', onToggle: t => { clearTimeout(cv._w); if (t.isActive) cv._w = setTimeout(() => film($('video', cv), true), 2600); else film($('video', cv), false); } });
     const side = $$('.ph .back, .ph-l, .ph-k, .ph .cta-row');
-    gsap.set(side, { autoAlpha: 0 }); gsap.set(cv, { y: () => innerHeight * .7 });
-    ctx.arrived.then(() => gsap.timeline()
+    // opened from its picture (core.js, travel): the picture is already in its place, so only the words arrive
+    const here = ctx.carried;
+    gsap.set(side, { autoAlpha: 0 }); if (!here) gsap.set(cv, { y: () => innerHeight * .7 });
+    ctx.arrived.then(() => (here ? gsap.timeline() : gsap.timeline()
       .to(cv, { y: 0, duration: 1.25, ease: 'out' }, .12)
-      .fromTo($('img', cv), { scale: 1.18 }, { scale: 1, duration: 1.5, ease: 'out' }, .12)
-      .fromTo(side, { y: 26 }, { y: 0, autoAlpha: 1, duration: .9, ease: 'out', stagger: .06 }, .5)
+      .fromTo($('img', cv), { scale: 1.18 }, { scale: 1, duration: 1.5, ease: 'out' }, .12))
+      .fromTo(side, { y: 26 }, { y: 0, autoAlpha: 1, duration: .9, ease: 'out', stagger: .06 }, here ? .15 : .5)
       .add(() => gsap.to('.pj-title', { y: () => innerHeight * .16, ease: 'none', scrollTrigger: { trigger: '.ph', start: 'top top', end: 'bottom top', scrub: true } })));
     const steps = $$('.step'), bar = $('#steps .bar');
     ScrollTrigger.create({ trigger: '#steps', start: 'top 75%', end: 'bottom 45%', scrub: true,
@@ -212,7 +214,7 @@ function buildAbout() {
   fill(rows[1], ['Claude AI', 'ChatGPT', 'Gemini', 'NotebookLM', 'Google Flow', 'Midjourney', 'Stitch', 'Lovable']);
   return () => {
     if (!ANIM()) return;
-    // same on-screen speed as the "Let's work together" ribbon (8.66% of the screen width per second)
+    // a set on-screen speed: 8.66% of the screen width per second, whatever the font's width
     const pxS = innerWidth * .0866;
     rows.forEach(r => {
       const d = +r.dataset.dir;

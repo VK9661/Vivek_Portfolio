@@ -7,6 +7,7 @@ import { RM, A, $, $$, cover, asset, projects, projectUrl, esc, chrome, boot, ho
 import { flux } from './flux.js';
 import { pressure } from './pressure.js';
 import { gallery } from './gallery.js';
+import { reelPlayer } from './reel.js';
 
 /* Same order as Works, but the gallery is a loop: The Draft Room goes last, so a brand project (not a second UI/UX one) sits left of the first card. */
 const LAST = 'draft-room', all = projects(), P = [...all.filter(p => p.id !== LAST), ...all.filter(p => p.id === LAST)], STILL = RM || !window.gsap;
@@ -57,25 +58,18 @@ function whatIDo() {
   new IntersectionObserver(e => { seen = e.at(-1).isIntersecting; run(); }, { rootMargin: '10% 0px' }).observe($('.wd-l'));
 }
 
-/* ---------------------------------------------------------------- showreel: loads only on press */
+/* ---------------------------------------------------------------- showreel: loads only on press (player in reel.js) */
 function reel() {
   const f = $('#reel .f');
   if (!f) return;
-  const play = () => {
-    if ($('video', f)) return;
-    const v = document.createElement('video');
-    v.src = A + 'video/' + (innerWidth < 900 ? 'showreel-720' : 'showreel') + '.mp4';
-    v.controls = true; v.autoplay = true; v.playsInline = true; v.title = f.dataset.t;
-    f.replaceChildren(v); v.focus({ preventScroll: true });
-  };
-  $('.play', f).addEventListener('click', play);
+  const player = reelPlayer(f, { src: () => A + 'video/' + (innerWidth < 900 ? 'showreel-720' : 'showreel') + '.mp4', lenis, still: STILL });
   $('[data-reel]')?.addEventListener('click', e => {
     e.preventDefault(); e.stopPropagation();   // core.js would otherwise scroll to the section top instead
-    // land with the film centred, and measure again on arrival in case the layout above moved
+    // the film is brought to the middle of the screen first, then it opens from there
     const at = () => f.getBoundingClientRect().top + scrollY - Math.max(0, (innerHeight - f.offsetHeight) / 2);
-    if (lenis) lenis.scrollTo(at(), { duration: 1.2, onComplete: () => { if (Math.abs(at() - scrollY) > 4) lenis.scrollTo(at(), { duration: .5 }); } });
-    else f.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' });
-    play();
+    if (player.on) return;
+    if (lenis) lenis.scrollTo(at(), { duration: 1.2, onComplete: () => player.open() });
+    else { f.scrollIntoView({ block: 'center' }); player.open(); }
   });
 }
 

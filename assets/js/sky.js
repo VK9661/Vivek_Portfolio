@@ -36,17 +36,17 @@ void main(){
 /* Where the shapes live, page by page. Each one belongs to a section and is placed by hand in an empty part of it, away from small text.
    [section, kind, x (0 left to 1 right), y (0 top to 1 bottom of the section), size (of the screen height), gradient turn, speed, turn, upright screens [x, y, size]]
    kind: which blob (each number gives its own outline). Speed 1 moves with the page, less is farther away, more is nearer. */
-const UP = -Math.PI / 2, END = ['.contact', 0, .78, .3, .43, .9, 1.08, 0, [.9, .2, .30]];
+const UP = -Math.PI / 2;   // the footer has its own glow (ember.js), so no form lives there
 const PAGES = {
   home: [
     ['.statement', 0, 0, .62, .36, -.5, 1.12, 0, [.02, .97, .18]],
     ['.gal-sec', 0, .92, .13, .41, 2.5, 1.1, 0, [.96, .1, .26]],
-    ['.wd', 3, .96, .7, .37, .3, 1.12, 1.95, [.94, .93, .25]], END],
-  works: [['.ws', 0, .97, .05, .4, .8, .9, 0, [1, .03, .22]], ['.ws', 2, .02, .36, .34, .4, 1.06, 0, [0, .36, .2]], ['.ws', 3, .98, .66, .36, .3, 1.1, 1.95, [1, .68, .22]], END],
-  services: [['.pr-pin', 0, .93, .05, .36, .7, .9, 0, [.95, .06, .2]], ['#faq', 1, .05, -.1, .32, 0, .9, UP, [.88, -.1, .17]], END],
-  about: [['.ab-split', 0, 0, .72, .36, -.5, 1.1, 0, [1, .1, .18]], ['.cv-sec', 0, .97, .92, .41, .9, .9, 0, [.95, .5, .22]], END],
-  contact: [['.ct-grid', 0, .97, .1, .41, .8, .9, 0, [.95, .5, .24]], END],
-  project: [['.facts + .sec-grid', 0, 0, .9, .34, -.5, 1.1, 0, [1, -.06, .14]], ['.wu', 2, .97, .5, .3, 2.2, .9, 0, [1, .5, .15]], ['.oc', 0, .97, -.3, .34, 1, .9, 0, [.97, -.06, .15]], ['.gal', 0, .03, .5, .41, -.5, .9, 0, [0, .5, .2]], END]
+    ['.wd', 3, .96, .7, .37, .3, 1.12, 1.95, [.94, .93, .25]]],
+  works: [['.ws', 0, .97, .05, .4, .8, .9, 0, [1, .03, .22]], ['.ws', 2, .02, .36, .34, .4, 1.06, 0, [0, .36, .2]], ['.ws', 3, .98, .66, .36, .3, 1.1, 1.95, [1, .68, .22]]],
+  services: [['.pr-pin', 0, .93, .05, .36, .7, .9, 0, [.95, .06, .2]], ['#faq', 1, .05, -.1, .32, 0, .9, UP, [.88, -.1, .17]]],
+  about: [['.ab-split', 0, 0, .72, .36, -.5, 1.1, 0, [1, .1, .18]], ['.cv-sec', 0, .97, .92, .41, .9, .9, 0, [.95, .5, .22]]],
+  contact: [['.ct-grid', 0, .97, .1, .41, .8, .9, 0, [.95, .5, .24]]],
+  project: [['.facts + .sec-grid', 0, 0, .9, .34, -.5, 1.1, 0, [1, -.06, .14]], ['.wu', 2, .97, .5, .3, 2.2, .9, 0, [1, .5, .15]], ['.oc', 0, .97, -.3, .34, 1, .9, 0, [.97, -.06, .15]], ['.gal', 0, .03, .5, .41, -.5, .9, 0, [0, .5, .2]]]
 };
 
 let wake = null;
