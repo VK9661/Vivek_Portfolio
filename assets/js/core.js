@@ -21,6 +21,7 @@ export const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': 
    The widths are measured in Clash Display 600, so the name can be sized in CSS alone, with no jump while loading.
    A new project without a line here gets the site's orange and a safe width. */
 const STAGE = {
+  'graphic-design': ['#F7A614', 0, 7.68, 4.06],
   fikr: ['#F2A43A', 0, 2.29, 2.23], 'volt-47': ['#C8F31D', 0, 4.35, 2.77], shady: ['#5B49D8', 1, 3.78, 3.72], octave: ['#B8EE1E', 0, 4.38, 4.32],
   truepost: ['#35B5A3', 0, 5.48, 5.42], 'draft-room': ['#2A3C86', 1, 7.91, 4.9], chashni: ['#9C4F12', 1, 4.61, 4.55], enough: ['#E5492E', 0, 4.61, 4.55],
   'bijli-bazaar': ['#FF2E86', 0, 7.04, 4.39], shopup: ['#5148E6', 1, 3.95, 3.89], bewakoof: ['#F7C11B', 0, 5, 4.94], achilles: ['#2D8CCB', 0, 3.86, 3.8]

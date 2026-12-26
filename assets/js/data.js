@@ -197,6 +197,44 @@ window.PROJECTS = [
     ]
   },
   {
+    id: 'graphic-design', title: 'Graphic Design', kind: 'Social media + print', cats: ['graphic'], color: 'sun', featured: false,
+    summary: 'Four brands, 19 designs: social media, print and presentation.',
+    seo: 'A graphic design project with four concept brands and 19 designs: launch posts, carousels, stories, reel covers, a menu, a brochure, flyers, a leaflet, a price list, web banners, an emailer and a pitch deck.',
+    about: 'Four concept brands, each with its own look: The Long Dosa (a restaurant), Noonday (a sunscreen), The Rear View (a car care service) and East Balcony (an apartment project). Each one starts with an everyday problem and one idea, then carries that idea across social media, print and presentation.',
+    year: '2026', published: 'Dec 2026', tags: ['Social media', 'Print', 'Presentation'],
+    tools: ['Photoshop', 'Figma'],
+    img: 'assets/img/covers/graphic-design.webp', w: 1616, h: 1264,
+    behance: 'https://www.behance.net/gallery/260509067/Graphic-Design-Social-Media-Menu-Brochure-Flyer',
+
+    facts: [['Type', 'Concept graphic design'], ['Medium', 'Social media, print and presentation'], ['Tools', 'Photoshop, Figma'], ['Published', 'Dec 2026']],
+    writeup: [
+      { h: 'The challenge', p: ['Four brands, four everyday problems:'], list: ['The Long Dosa: a new dosa place where weekday tables stay empty', 'Noonday: everyone knows they need sunscreen, but few wear it', 'The Rear View: dirt arrives so slowly that you stop noticing it', 'East Balcony: every new flat promises the same good view'] },
+      { h: 'The approach', p: ['Each brand gets one idea. The Long Dosa serves a dosa two feet long, so nobody can come alone. Noonday names the excuse out loud, then answers it with a smile. The Rear View brings back the car you used to look back at. East Balcony sells the light, one hour at a time.'] },
+      { h: 'The details', list: ['The Long Dosa: a launch post, a menu, a story set and a flyer', 'Noonday: a launch post, a carousel, a story set, web banners and a leaflet', 'The Rear View: a logo, a launch post, reel covers, a price list, an emailer and a pitch deck', 'East Balcony: a launch post, a carousel, a brochure, a story set and a flyer'] }
+    ],
+    credits: 'Concept project. The brands, prices and addresses are examples.',
+    role: ['Graphic design', 'Social media design', 'Print design', 'Layout', 'Typography', 'Logo design'],
+    process: [
+      ['Problem', 'One everyday problem for each brand'],
+      ['Idea', 'One idea that answers it'],
+      ['Look', 'Its own colours, lettering and pictures'],
+      ['Social', 'Launch posts, carousels, stories and reel covers'],
+      ['Print and digital', 'Menu, brochure, flyers, leaflet, price list, banners, emailer and deck']
+    ],
+    outcome: {
+      note: 'A concept project, so these are the checks it is designed to pass, not live results.',
+      delivered: ['Four launch posts and two carousels', 'Three story sets and six reel covers', 'A menu, a brochure, two flyers, a leaflet and a price list', 'Web banners, an emailer and a six-slide pitch deck', 'A logo for The Rear View'],
+      measure: ['Is the idea clear from the launch post alone', 'Can people read the prices, times and offers at a glance', 'Does every piece still look like the same brand', 'Can you tell the four brands apart without their logos'],
+      shows: ['Four different looks from one designer', 'One idea carried from a story to a printed menu', 'Layouts for many formats, from a web banner to a brochure', 'Short, clear headlines working with the picture']
+    },
+    gallery: [
+      ['assets/img/gallery/graphic-design/01.webp', 1400, 1012, 'The Long Dosa: the menu'],
+      ['assets/img/gallery/graphic-design/02.webp', 1400, 875, 'Noonday: four excuses, one carousel'],
+      ['assets/img/gallery/graphic-design/03.webp', 1400, 790, 'The Rear View: six words, one pitch deck'],
+      ['assets/img/gallery/graphic-design/04.webp', 1400, 1362, 'East Balcony: the brochure']
+    ]
+  },
+  {
     id: 'truepost', title: 'TRUEPOST', kind: 'UI/UX case study', cats: ['ux', 'motion'], color: 'mint', featured: true,
     summary: 'A check between the counting machine and the bank, so a wrong cash deposit cannot post.',
     seo: "TRUEPOST is a concept checking layer for bank branches: a cash deposit posts only when the cashier's amount, the counting machine and the customer all agree. UI/UX case study.",
@@ -507,7 +545,7 @@ window.PROJECTS = [
 ];
 
 /* The order on Works, Home and the "Next project" links: change it here. A project missing from this list goes last. */
-window.PROJECT_ORDER = ['volt-47', 'fikr', 'chashni', 'octave', 'truepost', 'bijli-bazaar', 'shady', 'enough', 'draft-room', 'shopup', 'achilles', 'bewakoof'];
+window.PROJECT_ORDER = ['volt-47', 'graphic-design', 'fikr', 'chashni', 'octave', 'truepost', 'bijli-bazaar', 'shady', 'enough', 'draft-room', 'shopup', 'achilles', 'bewakoof'];
 window.PROJECTS.sort((a, b) => [a, b].map(p => (window.PROJECT_ORDER.indexOf(p.id) + 1) || 99).reduce((x, y) => x - y));
 
 /* Contact links, used by the nav, footer, contact band and Contact page */
