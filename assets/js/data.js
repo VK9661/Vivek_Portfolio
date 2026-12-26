@@ -228,10 +228,10 @@ window.PROJECTS = [
       shows: ['Four different looks from one designer', 'One idea carried from a story to a printed menu', 'Layouts for many formats, from a web banner to a brochure', 'Short, clear headlines working with the picture']
     },
     gallery: [
-      ['assets/img/gallery/graphic-design/01.webp', 1400, 1012, 'The Long Dosa: the menu'],
-      ['assets/img/gallery/graphic-design/02.webp', 1400, 875, 'Noonday: four excuses, one carousel'],
-      ['assets/img/gallery/graphic-design/03.webp', 1400, 790, 'The Rear View: six words, one pitch deck'],
-      ['assets/img/gallery/graphic-design/04.webp', 1400, 1362, 'East Balcony: the brochure']
+      ['assets/img/gallery/graphic-design/long-dosa.webp', 1400, 1145, 'The Long Dosa: restaurant'],
+      ['assets/img/gallery/graphic-design/noonday.webp', 1400, 1160, 'Noonday: sunscreen'],
+      ['assets/img/gallery/graphic-design/rear-view.webp', 1400, 1180, 'The Rear View: car care'],
+      ['assets/img/gallery/graphic-design/east-balcony.webp', 1400, 1280, 'East Balcony: apartments']
     ]
   },
   {
