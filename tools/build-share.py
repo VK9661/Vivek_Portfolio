@@ -4,7 +4,7 @@ Apps such as WhatsApp, LinkedIn and X read the og: tags in a page's <head> and d
 JavaScript, so every project needs its own static page with its own tags.
 
 It writes:
-  assets/img/share/portfolio.jpg   preview of the portfolio link: a finished Blender picture (glass folder, 23 Dec 2026). This script never redraws it
+  assets/img/share/portfolio.jpg   preview of the portfolio link: the infinity ribbon (27 Dec 2026), a screenshot of tools/og-portfolio.html. This script never redraws it
   assets/img/share/<id>.jpg        preview of each project, from tools/og.html?id=<id>
   project-<id>.html                project.html with that project's title, description and
                                    preview image in the head, and data-id on <body>

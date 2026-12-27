@@ -1,14 +1,10 @@
 <!doctype html>
 <!-- Portfolio link preview (1200 x 630): an infinity ribbon of real project images behind "Portfolio."
-     Rendered to assets/img/share/portfolio.jpg by tools/build-share.py (needs WebGL, see render()). -->
+     Saved as assets/img/share/portfolio.jpg (needs WebGL; open through a local server). -->
 <html><head><meta charset="utf-8">
-<style>
-@font-face{font-family:'Vamos';src:url(../assets/fonts/vamos.woff2) format('woff2');font-display:block}
-@font-face{font-family:'Panchang';src:url(../assets/fonts/panchang-bold.woff2) format('woff2');font-weight:700;font-display:block}
-@font-face{font-family:'SK Modernist';src:url(../assets/fonts/sk-modernist-regular.woff2) format('woff2');font-weight:400 599;font-display:block}
-@font-face{font-family:'SK Modernist';src:url(../assets/fonts/sk-modernist-bold.woff2) format('woff2');font-weight:600 900;font-display:block}
-@font-face{font-family:'SK Modernist Mono';src:url(../assets/fonts/sk-modernist-mono.woff2) format('woff2');font-display:block}
-</style>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=block" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@300i,500&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&display=block" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1200px;height:630px;overflow:hidden;background:#0A0A0B;color:#EDEBE6}
@@ -16,15 +12,15 @@ canvas{position:absolute;inset:0;width:1200px;height:630px}
 .shade{position:absolute;inset:0;z-index:1;background:radial-gradient(44% 30% at 50% 46%,rgba(10,10,11,.9),rgba(10,10,11,.55) 55%,transparent 85%)}
 .vig{position:absolute;inset:0;z-index:3;background:radial-gradient(90% 95% at 50% 50%,transparent 55%,rgba(0,0,0,.6))}
 .grain{position:absolute;inset:-50%;z-index:4;opacity:.09;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.h{position:absolute;left:0;right:0;top:190px;text-align:center;z-index:5}
-.h .a{display:block;font:400 30px/1 'SK Modernist Mono';letter-spacing:.14em;text-transform:uppercase;color:#E6E3DD;margin-bottom:26px}
-.h .b{display:block;font:400 100px/1 'Vamos';letter-spacing:-.01em}
+.h{position:absolute;left:0;right:0;top:142px;text-align:center;z-index:5}
+.h .a{display:block;font:300 italic 66px/1 'General Sans';letter-spacing:-.03em;color:#E6E3DD;margin-bottom:4px}
+.h .b{display:block;font:600 204px/.86 'Clash Display';letter-spacing:-.05em}
 .h .b em{font-style:normal;color:#FF4A1C}
 .f{position:absolute;left:52px;right:52px;top:40px;display:flex;justify-content:space-between;align-items:center;z-index:5}
-.n{display:flex;align-items:center;gap:12px;font:400 27px/1 'Vamos';letter-spacing:0}
-.n i{width:44px;height:44px;border-radius:11px;background:#FF4A1C;display:flex;align-items:center;justify-content:center;font:400 15px 'Vamos';letter-spacing:0;font-style:normal;color:#0A0A0B}
+.n{display:flex;align-items:center;gap:12px;font:600 27px/1 'Clash Display';letter-spacing:-.015em}
+.n i{width:44px;height:44px;border-radius:11px;background:#FF4A1C;display:flex;align-items:center;justify-content:center;font:700 19px 'Clash Display';letter-spacing:.01em;font-style:normal;color:#0A0A0B}
 .n i b{color:#FF4A1C}
-.m{font:400 13px/1.7 'SK Modernist Mono';letter-spacing:.09em;text-transform:uppercase;color:#a3a19c;text-align:right}
+.m{font:400 13px/1.7 'IBM Plex Mono';letter-spacing:.09em;text-transform:uppercase;color:#a3a19c;text-align:right}
 .m b{color:#EDEBE6;font-weight:400}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
@@ -33,11 +29,6 @@ canvas{position:absolute;inset:0;width:1200px;height:630px}
 <div class="shade"></div><div class="vig"></div><div class="grain"></div>
 <h1 class="h"><span class="a">Vivek Kumar</span><span class="b">P<em>o</em>rtf<em>o</em>lio<em>.</em></span></h1>
 <div class="f"><p class="n"><i>VK</i></p></div>
-<script>
-// Vamos is very wide: shrink "Portfolio." until it sits inside 1040px
-document.fonts.ready.then(() => { const b = document.querySelector('.h .b'); b.style.display = 'inline-block'; let f = 100;
-  while (f > 40 && b.getBoundingClientRect().width > 1040) { f -= 2; b.style.fontSize = f + 'px'; } b.style.display = 'block'; });
-</script>
 <script type="module">
 import * as THREE from 'three';
 const SRC = ['volt_sign.jpg', 'shady_cover.jpg', 'chashni_open.jpg', 'truepost_cover.jpg', 'bb_post.jpg', 'enough_cover.jpg', 'tdr_card.jpg', 'fikr_still.jpg', 'volt_card.jpg'];
@@ -51,8 +42,8 @@ imgs.forEach((im, k) => { const r = Math.max(TW / im.width, TH / im.height), w =
   x.save(); x.beginPath(); x.roundRect(x0, 6, TW, TH - 12, 14); x.clip(); x.drawImage(im, x0 + (TW - w) / 2, (TH - h) / 2, w, h); x.restore(); });
 const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 16; tex.wrapS = THREE.RepeatWrapping;
 
-const r = new THREE.WebGLRenderer({ canvas: c, antialias: true }); r.setPixelRatio(2); r.setSize(1200, 630, false);
-r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.12;
+const r = new THREE.WebGLRenderer({ canvas: c, antialias: true }); r.setPixelRatio(3); r.setSize(1200, 630, false);
+r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.85;
 const s = new THREE.Scene(); s.background = new THREE.Color('#0A0A0B'); s.fog = new THREE.Fog('#0A0A0B', 14, 24);
 const cam = new THREE.PerspectiveCamera(30, 1200 / 630, .1, 100); cam.position.set(0, 0, 15);
 /* An infinity loop (x = sin t, y = sin 2t) made of a FLAT band that always faces the viewer, no twist.
@@ -79,8 +70,8 @@ const rib = new THREE.Mesh(g, new THREE.MeshPhysicalMaterial({ map: tex, side: T
 rib.rotation.set(.16, .1, -.06); rib.position.set(0, -.3, 0); rib.scale.setScalar(.8); s.add(rib);
 s.add(new THREE.AmbientLight('#ffffff', .7));
 const key = new THREE.DirectionalLight('#ffffff', 1.25); key.position.set(-2, 9, 6); s.add(key);
-const rim = new THREE.PointLight('#FF4A1C', 170, 40, 1.4); rim.position.set(7.5, -3.5, -1); s.add(rim);
-const rim2 = new THREE.PointLight('#FF7A3C', 130, 40, 1.6); rim2.position.set(-8.5, 3.5, -1); s.add(rim2);
-await document.fonts.ready; r.render(s, cam);
+const rim = new THREE.PointLight('#FF4A1C', 60, 40, 1.4); rim.position.set(7.5, -3.5, -1); s.add(rim);
+const rim2 = new THREE.PointLight('#FF7A3C', 55, 40, 1.6); rim2.position.set(-8.5, 3.5, -1); s.add(rim2);
+await document.fonts.ready; r.render(s, cam);document.title='ready';
 </script>
 </body></html>
